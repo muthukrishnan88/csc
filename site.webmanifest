@@ -1,0 +1,12 @@
+{
+  "name": "CSC Computer Software College",
+  "short_name": "CSC",
+  "icons": [
+    { "src": "images/csc-icon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/csc-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#351078",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "home.html"
+}

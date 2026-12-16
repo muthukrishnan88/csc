@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#351078">
+  <meta name="description" content="CSC Computer Software College - Learn computer applications, programming, AI and Data Science, cloud computing, cybersecurity and accounting.">
+  <title>CSC | Computer Software College</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/csc-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    :root{
+      --purple:#26087c;--purple2:#4b1b91;--pink:#a94e7d;--yellow:#ffe500;
+      --ink:#211a2d;--muted:#706a79;--paper:#fff;--soft:#f7f3fb;
+      --line:#e9e1f0;--shadow:0 18px 50px rgba(48,18,94,.11);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    @media(max-width:700px){html{scroll-padding-top:72px}}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(53,16,120,.08)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;flex-shrink:0;transition:transform .2s}
+    .brand:hover{transform:scale(1.03)}
+    .brand img{display:block;height:66px;width:auto;max-width:200px;object-fit:contain}
+    .brand-fallback{display:none;width:54px;height:54px;border-radius:15px;background:var(--purple);color:var(--yellow);font-size:19px;font-weight:950;align-items:center;justify-content:center}
+    .brand strong{display:block;color:var(--purple);font-size:17px;line-height:1.15}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;font-weight:800}
+    .navlinks{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:700;color:#51485d}
+    .navlinks a:hover{color:var(--pink)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 21px;font-weight:800;transition:.2s;white-space:nowrap}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn-primary{background:var(--yellow);color:#24104d;box-shadow:0 8px 22px rgba(255,229,0,.22)}
+    .btn-purple{background:var(--purple);color:#fff}
+    .btn-outline{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}
+    .menu-btn{display:none;background:var(--soft);border:0;border-radius:12px;padding:10px 13px;color:var(--purple);font-size:22px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#251052 0%,#43158b 58%,#71317f 100%);color:#fff;padding:86px 0 82px}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+    .hero:before{width:520px;height:520px;right:-140px;top:-220px;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 48px rgba(255,255,255,.035),0 0 0 100px rgba(255,255,255,.025)}
+    .hero:after{width:300px;height:300px;left:-170px;bottom:-190px;background:rgba(255,229,0,.09)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--yellow)}
+    h1{font-size:clamp(40px,5.3vw,66px);line-height:1.06;letter-spacing:-2.3px;margin:18px 0}
+    h1 span{color:var(--yellow)}
+    .hero p{font-size:17px;line-height:1.8;color:#e7def5;max-width:620px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:30px;color:#e4d9f2;font-size:13px}
+    .hero-note b{color:#fff}
+    .hero-art{position:relative;display:flex;justify-content:center}
+    .hero-blocks{position:relative;z-index:1;width:min(520px,100%)}
+    .hero-blocks:before{content:"";position:absolute;inset:18px -14px -14px 18px;border-radius:26px;background:var(--yellow);z-index:-1}
+    .hb{border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;min-height:122px;box-shadow:0 18px 40px rgba(10,0,40,.28);transition:transform .25s}
+    .hb:hover{transform:translateY(-5px)}
+    .hb b{display:block;font-size:15px;line-height:1.25}.hb span{font-size:11.5px;font-weight:650;opacity:.8}
+    .hb-main{position:relative;overflow:hidden;padding:0;min-height:0;border-radius:24px;background:linear-gradient(160deg,#3b169a,#1d0660);border:1px solid rgba(255,255,255,.16)}
+    .hb-photo{position:relative;aspect-ratio:16/11;overflow:hidden;background:#1d0660}
+    .hb-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(.6px) saturate(1.1);transform:scale(1.02)}
+    .hb-photo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 34% at 50% 46%,rgba(18,3,64,.6),rgba(18,3,64,0) 100%),linear-gradient(180deg,rgba(29,6,96,.1) 0%,rgba(29,6,96,.38) 50%,rgba(18,3,64,.72) 100%)}
+    .hb-photo-text{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+    .hb .hb-photo-text span{opacity:1}
+    .hbp-kicker{font-size:11px!important;font-weight:800!important;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:6px;padding:4px 12px;border-radius:999px;background:rgba(18,3,64,.6);text-shadow:none}
+    .hb-photo-text strong{font-size:clamp(52px,9vw,84px);font-weight:900;line-height:1;letter-spacing:-.02em;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+    .hb-photo-text strong em{font-style:normal;color:var(--yellow)}
+    .hbp-sub{margin-top:10px;font-size:15px!important;font-weight:750!important;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+    .hb-live{position:absolute;z-index:2;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:850;padding:6px 11px;border-radius:999px;opacity:1!important}
+    .hb-live i{width:8px;height:8px;border-radius:50%;background:#3ccf7a;animation:pulse 2s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(60,207,122,.6)}70%{box-shadow:0 0 0 8px rgba(60,207,122,0)}100%{box-shadow:0 0 0 0 rgba(60,207,122,0)}}
+    .hb-caption{background:#fff;color:var(--ink);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .hb-caption b{color:var(--purple)}.hb-caption span{text-align:right;color:var(--muted);max-width:190px}
+    .stats{background:#fff;position:relative;margin-top:-1px}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:27px 0;border-bottom:1px solid var(--line)}
+    .stat{text-align:center;border-right:1px solid var(--line)}
+    .stat:last-child{border:0}.stat strong{display:block;font-size:24px;color:var(--purple)}.stat span{font-size:12px;color:var(--muted);font-weight:700}
+    section{padding:86px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+    .kicker{color:var(--pink);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-1.3px;color:var(--purple);margin:10px 0 13px}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .about-copy h2{text-align:left}.about-copy p{color:var(--muted)}
+    .check-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+    .check{display:flex;gap:9px;align-items:flex-start;font-weight:750;font-size:14px}
+    .check i{font-style:normal;color:var(--pink);font-weight:1000}
+    .courses{position:relative;overflow:hidden;isolation:isolate;
+      background:radial-gradient(circle at 1px 1px,rgba(38,8,124,.09) 1px,transparent 0) 0 0/22px 22px,
+        linear-gradient(180deg,#f7f3fb 0%,#f3edfb 55%,#fbf4f8 100%)}
+    .courses::before,.courses::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);pointer-events:none}
+    .courses::before{width:420px;height:420px;top:-120px;left:-140px;background:rgba(106,47,192,.22);animation:blobA 16s ease-in-out infinite alternate}
+    .courses::after{width:380px;height:380px;bottom:-140px;right:-120px;background:rgba(169,78,125,.2);animation:blobB 18s ease-in-out infinite alternate}
+    .courses .container{position:relative}
+    .courses .container::before{content:"";position:absolute;z-index:-1;width:300px;height:300px;top:38%;left:50%;border-radius:50%;filter:blur(70px);background:rgba(255,229,0,.16);transform:translateX(-50%);animation:blobC 14s ease-in-out infinite alternate;pointer-events:none}
+    @keyframes blobA{to{transform:translate(160px,220px) scale(1.15)}}
+    @keyframes blobB{to{transform:translate(-180px,-200px) scale(1.1)}}
+    @keyframes blobC{0%{transform:translate(-80%,-30%)}100%{transform:translate(-20%,30%) scale(1.2)}}
+    .filterbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 30px}
+    .filter{border:1px solid var(--line);background:#fff;color:#5e536b;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:800}
+    .filter.active,.filter:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+    .m-search{display:none}
+    .no-results{grid-column:1/-1;text-align:center;color:#8d8697;font-size:13px;padding:24px 0}
+    .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px}
+    @media(min-width:901px){
+      .courses .container{width:min(1400px,calc(100% - 56px))}
+      .course-grid{grid-template-columns:repeat(3,1fr);gap:34px 32px}
+      #skillsGrid{grid-template-columns:repeat(2,calc((100% - 64px) / 3));justify-content:center} /* two cards, same width as the 3-column cards, centred */
+      .course-grid .course-card{display:grid;grid-template-columns:148px 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"img top" "img title" "img desc" "img act";column-gap:16px;padding:16px 16px 14px 0;min-height:0}
+      .course-grid .course-img{grid-area:img;align-self:stretch;margin:-16px 0 -14px;height:auto;min-height:176px;display:flex;align-items:center;background:linear-gradient(160deg,var(--c1),var(--c2));border-radius:20px 0 0 20px}
+      .course-grid .course-img svg{height:auto;aspect-ratio:1.55}
+      .course-grid .course-img svg>rect{fill:transparent}.course-grid .course-img svg>circle{display:none}
+      .course-grid .course-top{grid-area:top;justify-content:space-between;gap:8px}
+      .course-grid .course-code{font-size:11px;padding:5px 9px;border-radius:8px}
+      .course-grid .duration{font-size:11px}
+      .course-grid .course-card h3{grid-area:title;font-size:15.5px;line-height:1.35;margin:9px 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .course-grid .course-card p,.course-grid .hit-list{grid-area:desc;align-self:start;margin:0 0 10px;font-size:12.5px;line-height:1.55}
+      .course-grid .hit-list i{font-size:10.5px;padding:2px 7px}.course-grid .hit-list span{display:none}
+      .course-grid .card-actions{grid-area:act;margin:0;padding-top:10px;gap:8px}
+      .course-grid .text-btn{font-size:11.5px;padding:4px 0}
+      .course-grid .mini-btn{padding:8px 14px;font-size:11px}
+      .course-grid .hide-sm{display:none}
+      .course-grid .search-count{margin:0}
+    }
+    .course-card{--c1:#26087c;--c2:#4b1b91;position:relative;overflow:hidden;border:2px solid transparent;border-radius:22px;padding:24px;display:flex;flex-direction:column;
+      background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--c1),var(--c2),#ffe500) border-box;
+      box-shadow:0 10px 28px -8px color-mix(in srgb,var(--c2) 45%,transparent);
+      transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+    .course-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s ease}
+    .course-card:hover::after{transform:translateX(120%)}
+    @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+    .course-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -10px color-mix(in srgb,var(--c2) 65%,transparent),0 0 0 4px color-mix(in srgb,var(--c1) 12%,transparent)}
+    .course-img{margin:-24px -24px 20px;height:160px;border-radius:20px 20px 0 0;overflow:hidden;background:var(--purple)}
+    .course-img svg{display:block;width:100%;height:100%;transition:transform .4s}
+    .course-card:hover .course-img svg{transform:scale(1.05)}
+    .course-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .course-code{background:#f2eafa;color:var(--purple);font-size:13px;font-weight:950;padding:9px 12px;border-radius:11px}
+    .duration{font-size:11px;color:var(--pink);font-weight:850}
+    .course-card h3{font-size:18px;line-height:1.35;margin:16px 0 10px;color:var(--ink)}
+    .course-card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hit-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}
+    .hit-list span{font-size:11px;font-weight:800;color:var(--muted)}
+    .hit-list i{font-style:normal;background:#fff4b8;color:#5a4a00;border:1px solid #f3df6a;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+    .search-count{grid-column:1/-1;margin:-4px 0 2px;font-size:13px;color:var(--muted)}
+    .search-count b{color:var(--purple)}
+    .sy-item.hit{background:#fff8d1;border-color:#f3df6a;box-shadow:0 0 0 2px rgba(255,229,0,.35)}
+    .sy-item.hit .sy-num{background:var(--yellow);border-color:var(--yellow)}
+    .card-actions{display:flex;gap:10px;margin-top:auto;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px dashed var(--line)}
+    .text-btn{border:0;background:none;color:var(--purple);font-size:12px;font-weight:900;padding:8px 0}
+    .mini-btn{background:var(--yellow);color:#25124d;border:0;border-radius:999px;padding:10px 18px;font-size:12px;font-weight:900}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    @media(max-width:1100px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+    .why{background:linear-gradient(180deg,#fff,#faf7fd)}
+    .why-card{position:relative;overflow:hidden;padding:30px 28px 28px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 8px 26px rgba(38,8,124,.05);transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+    .why-card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--purple),var(--yellow));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+    .why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#d6c6ec}
+    .why-card:hover:before{transform:scaleX(1)}
+    .why-num{position:absolute;top:18px;right:22px;font-size:38px;font-weight:950;line-height:1;color:#f0e9f8;transition:color .25s}
+    .why-card:hover .why-num{color:#fff4a3}
+    .why-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--purple),#5a2aa8);color:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 22px rgba(38,8,124,.2)}
+    .why-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .why-card h3{margin:20px 0 8px;font-size:19px;line-height:1.3;color:var(--purple)}
+    .why-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+    @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.why-grid{grid-template-columns:1fr;gap:14px}.why-card{padding:22px 20px;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:15px}.why-icon{width:48px;height:48px;border-radius:14px}.why-icon svg{width:23px;height:23px}.why-card h3{margin:0;font-size:17px;flex:1;padding-right:36px}.why-card p{flex-basis:100%;margin-top:10px;font-size:13.5px}.why-num{font-size:30px;top:16px;right:18px}}
+    .admission-wrap{background:linear-gradient(120deg,#2b105f,#51208f);border-radius:28px;padding:48px;color:#fff;display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:center}
+    .admission-wrap h2{color:#fff;text-align:left}.admission-wrap p{color:#e3d9f1}
+    .steps{display:grid;gap:14px;margin-top:25px}.step{display:flex;gap:13px;align-items:center}.step b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--purple);flex-shrink:0}.step span{font-size:14px;font-weight:750}
+    .enquiry{background:#fff;color:var(--ink);padding:25px;border-radius:20px;box-shadow:var(--shadow)}
+    .enquiry h3{color:var(--purple);margin:0 0 15px;font-size:21px}
+    .field{margin-bottom:12px}.field label{display:block;font-size:11px;font-weight:850;margin-bottom:5px;color:#51465e}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #e4dce9;background:#fff;border-radius:10px;padding:11px 12px;outline:none;font-size:13px}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(53,16,120,.08)}
+    .field textarea{resize:vertical;min-height:78px}.enquiry .btn{width:100%;border-radius:11px}
+    .form-note{font-size:11px;color:var(--muted);margin:10px 0 0}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+    .contact-info h2{text-align:left}.contact-info p{color:var(--muted)}
+    .contact-item{display:flex;gap:14px;align-items:center;margin:19px 0}.contact-icon{width:43px;height:43px;border-radius:13px;background:#f2eafa;color:var(--purple);display:grid;place-items:center;font-size:20px}.contact-item small{display:block;color:var(--muted);font-size:11px}.contact-item b{color:var(--purple)}
+    .contact-panel{background:var(--soft);border-radius:22px;padding:28px}
+    .contact-panel h3{color:var(--purple);margin-top:0}
+    .contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .get-started{margin-top:26px;padding-top:24px;border-top:1px solid #e2d6f1}
+    .get-started p{margin:0}
+    .ico{flex:none;display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em}
+    .btn .ico{width:18px;height:18px;vertical-align:0}
+    .text-btn{display:inline-flex;align-items:center;gap:3px}.text-btn .ico{width:13px;height:13px}
+    .contact-icon .ico{width:21px;height:21px}
+    .branch-call{display:inline-flex;align-items:center;gap:6px}.branch-call .ico{width:15px;height:15px}
+    .branch-pin .ico{width:19px;height:19px}
+    footer a.f-ico{display:flex;align-items:center;gap:8px}footer a.f-ico .ico{width:15px;height:15px}
+    .branches-title{display:block;margin-bottom:14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+    .branch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .branch-card{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+    .branch-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(38,8,124,.08);border-color:#d6c6ec}
+    .branch-head{display:flex;align-items:center;gap:10px}
+    .branch-pin{flex:none;width:36px;height:36px;border-radius:11px;background:#f2eafa;display:grid;place-items:center}
+    .branch-pin{color:var(--purple)}
+    .branch-card h4{margin:0;font-size:17px;color:var(--purple)}
+    .branch-card p{flex:1;margin:12px 0 14px;color:var(--muted);font-size:14px;line-height:1.6}
+    .branch-call{align-self:flex-start;padding:8px 14px;border-radius:999px;background:#f2eafa;color:var(--purple);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+    .branch-call:hover{background:var(--purple);color:#fff}
+    @media(max-width:560px){
+      .contact-panel{padding:20px 16px}
+      .branch-grid{gap:10px}
+      .branch-card{padding:14px 12px;border-radius:14px}
+      .branch-head{gap:7px}
+      .branch-pin{width:28px;height:28px;border-radius:9px}.branch-pin .ico{width:15px;height:15px}
+      .branch-card h4{font-size:14.5px;overflow-wrap:anywhere}
+      .branch-card p{margin:9px 0 11px;font-size:12.5px;line-height:1.5}
+      .branch-card p br{display:none}
+      .branch-call{padding:6px 9px;font-size:12px;white-space:nowrap}
+      .contact-actions{flex-wrap:nowrap;gap:8px}
+      .contact-actions .btn{flex:1;justify-content:center;text-align:center;padding-left:10px;padding-right:10px;font-size:14px;white-space:nowrap}
+    }
+    footer{background:#1e0b45;color:#e9e0f4;padding:45px 0 20px}
+    .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px;padding-bottom:30px}
+    footer h3,footer h4{color:#fff;margin:0 0 13px}footer p,footer a{font-size:13px;color:#cbbddd}footer a{display:block;margin:7px 0}footer a:hover{color:var(--yellow)}
+    .footer-logo{display:inline-block!important;background:#fff;padding:12px 16px;border-radius:16px;margin:0 0 16px!important}.footer-logo img{display:block;height:62px;width:auto}
+    .copyright{border-top:1px solid rgba(255,255,255,.13);padding-top:17px;text-align:center;color:#b9a8ce;font-size:11px}
+    .modal{position:fixed;inset:0;background:rgba(20,8,43,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.show{display:flex}.modal-box{background:#fff;border-radius:22px;width:min(620px,100%);max-height:88vh;overflow:auto;padding:28px;position:relative}
+    .modal-close{position:absolute;right:17px;top:15px;border:0;background:#f1eaf7;color:var(--purple);width:35px;height:35px;border-radius:50%;font-size:20px}
+    .modal-box{padding:0;width:min(720px,100%);box-shadow:0 30px 80px rgba(20,8,43,.35);animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
+    @keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+    .modal-close{z-index:3;background:rgba(255,255,255,.16);color:#fff}
+    .modal-close:hover{background:rgba(255,255,255,.28)}
+    .sy-head{background:linear-gradient(135deg,var(--purple),var(--purple2) 60%,var(--pink));color:#fff;padding:28px 28px 24px;border-radius:22px 22px 0 0}
+    .sy-code{display:inline-block;background:var(--yellow);color:var(--purple);font-size:11px;font-weight:900;letter-spacing:1px;padding:5px 10px;border-radius:999px}
+    .sy-head h2{font-size:25px;line-height:1.25;margin:12px 0 8px;padding-right:38px;color:#fff}
+    .sy-head p{color:rgba(255,255,255,.85);font-size:14px;line-height:1.6;margin:0}
+    .sy-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .sy-meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800}
+    .sy-body{padding:24px 28px 8px}
+    .sy-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .sy-title h4{margin:0;color:var(--purple);font-size:17px}
+    .sy-title small{color:var(--muted);font-size:12px;font-weight:700}
+    .sy-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .sy-item{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid #eee7f3;border-radius:14px;padding:13px 14px}
+    .sy-num{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--purple);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+    .sy-item b{display:block;color:var(--ink);font-size:14px;line-height:1.35}
+    .sy-item p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+    .sy-tag{display:inline-block;margin-left:6px;vertical-align:1px;background:#fff4b8;color:#6b5a00;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;letter-spacing:.3px}
+    .sy-foot{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 30%);padding:18px 28px 24px;display:flex;justify-content:flex-end}
+    @media(max-width:700px){
+      .modal{padding:0;align-items:flex-end}
+      .modal-box{width:100%;max-height:92vh;border-radius:22px 22px 0 0;animation:sheetIn .3s cubic-bezier(.2,.8,.2,1)}
+      @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+      .sy-head{padding:24px 18px 20px}.sy-head h2{font-size:21px}.sy-head p{font-size:13px}
+      .sy-body{padding:20px 15px 4px}.sy-list{grid-template-columns:1fr}
+      .sy-foot{padding:14px 15px 18px}.sy-foot .btn{width:100%;justify-content:center}
+    }
+    .eq-modal{z-index:110}
+    .eq-box{position:relative;background:#fff;width:min(440px,100%);max-height:92vh;overflow:auto;border-radius:22px;box-shadow:0 30px 80px rgba(20,8,43,.4);animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
+    .eq-close{position:absolute;right:14px;top:14px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+    .eq-close:hover{background:rgba(255,255,255,.3)}
+    .eq-head{display:flex;align-items:center;gap:14px;padding:18px 54px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--c1,#26087c),var(--c2,#4b1b91));border-radius:22px 22px 0 0}
+    .eq-art{flex-shrink:0;width:74px;height:56px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+    .eq-art svg{display:block;width:100%;height:100%}
+    .eq-kicker{display:inline-block;background:var(--yellow);color:var(--purple);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+    .eq-head h3{margin:6px 0 2px;font-size:17px;line-height:1.3;color:#fff}
+    .eq-head small{font-size:12px;color:rgba(255,255,255,.8)}
+    .eq-body{padding:18px 18px 16px}
+    .eq-body .field{margin-bottom:11px}
+    .eq-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .eq-body textarea{min-height:60px}
+    .eq-body .field.bad input,.eq-body .field.bad select{border-color:#d33c5c;box-shadow:0 0 0 3px rgba(211,60,92,.1)}
+    .eq-send{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:13px;margin-top:4px;background:#25d366;color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px -8px rgba(37,211,102,.7);transition:transform .2s,filter .2s}
+    .eq-send:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .eq-send svg{width:19px;height:19px;fill:#fff}
+    .eq-body .form-note{text-align:center}
+    .eq-locked{display:none}
+    @media(max-width:700px){
+      .eq-modal{padding:16px;align-items:center}
+      .eq-box{width:min(350px,100%);max-height:calc(100dvh - 32px);border-radius:18px;animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
+      .eq-head{gap:10px;padding:13px 46px 13px 13px;border-radius:18px 18px 0 0}
+      .eq-art{width:46px;height:36px;border-radius:9px}
+      .eq-kicker{font-size:8.5px;padding:2px 7px}
+      .eq-head h3{font-size:14px;margin:4px 0 1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .eq-head small{font-size:11px}
+      .eq-close{top:10px;right:10px;width:30px;height:30px;font-size:19px;background:#fff;color:var(--purple);box-shadow:0 4px 12px rgba(20,8,43,.25)}
+      .eq-close:hover{background:#fff}
+      .eq-body{padding:12px 13px 12px}
+      .eq-body .field{margin-bottom:8px}
+      .eq-body .field label{font-size:10.5px;margin-bottom:3px}
+      .eq-row{grid-template-columns:1fr;gap:0}
+      .eq-body input,.eq-body select,.eq-body textarea{font-size:16px;padding:8px 11px;border-radius:9px}
+      .eq-body textarea{min-height:44px;height:44px;resize:none}
+      .eq-box.has-course select{display:none}
+      .eq-box.has-course .eq-locked{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:#f3eefa;border:1px dashed #d6c8ea;color:var(--purple);font-size:12.5px;font-weight:800;line-height:1.35}
+      .eq-locked svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+      .eq-send{padding:11px;font-size:13.5px;border-radius:10px;margin-top:2px}
+      .eq-body .form-note{font-size:10px;margin-top:7px}
+    }
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#21103f;color:#fff;padding:13px 18px;border-radius:12px;z-index:150;font-size:13px;transition:.25s;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.navlinks{gap:14px}.navlinks a{font-size:12px}.hero-grid{gap:25px}.course-grid{grid-template-columns:repeat(2,1fr);gap:26px 22px}.admission-wrap{padding:32px;gap:25px}}
+    @media(max-width:700px){
+      .container{width:min(100% - 30px,560px)}
+      .nav{height:64px}.brand img{height:52px;max-width:130px}
+      .menu-btn{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;padding:15px 22px 22px;box-shadow:0 15px 25px rgba(30,10,60,.12);flex-direction:column;align-items:stretch;gap:0}
+      .navlinks.open{display:flex}.navlinks a{padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}.navlinks .btn{margin-top:12px}
+      .hero{padding:60px 0 55px}.hero-grid{grid-template-columns:1fr}
+      .footer-logo img{height:50px}
+      .hero-blocks{gap:10px}.hb b{font-size:13px}.hb span{font-size:11px}.hero-blocks:before{inset:12px -8px -8px 12px;border-radius:20px}.hb-main{border-radius:20px}.hb-photo-text strong{font-size:56px}.hbp-sub{font-size:13px!important}.hb-caption{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px}.hb-caption span{text-align:left;max-width:none}
+      section{padding:65px 0}.stats-grid{padding:20px 0}.stat strong{font-size:20px}.stat span{font-size:10px}
+      .about-grid,.contact-grid,.admission-wrap{grid-template-columns:1fr}.about-copy h2,.contact-info h2{text-align:center}
+      .check-list{grid-template-columns:1fr 1fr}.course-grid,.why-grid{grid-template-columns:1fr}.course-card{min-height:0}
+      .admission-wrap{padding:25px}.footer-grid{grid-template-columns:1fr;gap:20px}.section-head{margin-bottom:30px}
+    }
+    @media(max-width:380px){.brand img{height:46px;max-width:110px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    .splash,.drawer-head,.drawer-label,.drawer-call,.ni,.nav-overlay,.m-hero-bar{display:none}
+    @media(max-width:700px){
+      .splash{display:flex;position:fixed;inset:0;z-index:999;background:#fff;flex-direction:column;align-items:center;justify-content:center;animation:splashOut .45s ease 2.5s forwards}
+      .splash-center{display:flex;flex-direction:column;align-items:center;gap:26px;animation:splashIn .8s cubic-bezier(.2,.8,.2,1) both}
+      .splash img{width:min(68vw,280px);height:auto}
+      .splash-bar{width:120px;height:4px;border-radius:9px;background:#efe8f9;overflow:hidden}
+      .splash-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--yellow));animation:load 2.3s ease forwards}
+      .splash-foot{position:absolute;bottom:22px;left:16px;right:16px;text-align:center;font-size:10.5px;color:#8d8697;letter-spacing:.2px}
+      @keyframes splashIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+      @keyframes load{to{width:100%}}
+      @keyframes splashOut{to{opacity:0;visibility:hidden}}
+      body.splashing{overflow:hidden}
+      header{backdrop-filter:none;background:#fff;box-shadow:0 2px 14px rgba(38,8,124,.07)}
+      .menu-btn{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:22px;border-radius:13px}
+      .nav-overlay{display:block;position:fixed;inset:0;background:rgba(20,8,43,.5);opacity:0;visibility:hidden;transition:.3s;z-index:1}
+      .nav-overlay.show{opacity:1;visibility:visible}
+      .navlinks,.navlinks.open{display:flex;position:fixed;top:0;right:0;bottom:0;left:auto;z-index:2;width:min(72vw,268px);height:100dvh;overflow-y:auto;background:#fff;padding:14px 14px 20px;flex-direction:column;align-items:stretch;gap:4px;box-shadow:-20px 0 40px rgba(20,8,43,.2);transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+      .navlinks.open{transform:none}
+      .drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+      .drawer-head img{height:44px;width:auto}
+      .drawer-close{width:36px;height:36px;border:0;border-radius:12px;background:var(--soft);color:var(--purple);font-size:24px;line-height:1}
+      .drawer-label{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:6px 4px 4px}
+      .navlinks a[data-page]:not(.btn){display:flex;align-items:center;gap:11px;padding:9px 8px;border:0;border-radius:12px;font-size:14px;font-weight:750;color:#3f3650}
+      .navlinks a[data-page]:not(.btn).active{background:var(--soft);color:var(--purple)}
+      .ni{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#f2ecfa;color:var(--purple);flex-shrink:0}
+      .navlinks a.active .ni{background:var(--purple);color:var(--yellow)}
+      .ni svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .navlinks .btn{margin-top:12px;padding:12px;font-size:14px;border-bottom:0}
+      .drawer-call{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;margin-top:8px;padding:10px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--purple)}
+      body.m-pages main>section:not(.m-active),body.m-pages .stats{display:none}
+      body.m-pages main>section.m-active{animation:pageIn .35s ease both}
+      body.m-pages main>section:not(#home){padding:38px 0 50px}
+      .m-hero-bar{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:16px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#251052 0%,#43158b 60%,#71317f 100%);box-shadow:0 12px 28px rgba(38,8,124,.22);position:relative;overflow:hidden}
+      .m-hero-bar:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-50px;top:-70px;background:rgba(255,229,0,.12)}
+      .mhb-text{flex:1;min-width:0;position:relative;z-index:1}
+      .mhb-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:850;letter-spacing:.6px;text-transform:uppercase;color:var(--yellow);margin-bottom:4px}
+      .mhb-tag i{width:7px;height:7px;border-radius:50%;background:#3ccf7a;animation:pulse 2s infinite}
+      .mhb-text b{display:block;font-size:16.5px;line-height:1.25;letter-spacing:-.3px}
+      .mhb-text em{font-style:normal;color:var(--yellow)}
+      .mhb-text small{display:block;margin-top:3px;font-size:11.5px;color:#dcd0ef}
+      .mhb-btn{position:relative;z-index:1;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;background:var(--yellow);color:var(--purple);font-size:12.5px;font-weight:900;padding:10px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(255,229,0,.25)}
+      body.m-pages main>section#courses{padding-top:14px}
+      .navlinks a[data-page="courses"]{display:none!important}
+      #courses .section-head{margin-bottom:16px}
+      #courses .section-head h2{font-size:24px;margin:4px 0 6px}
+      #courses .section-head p{font-size:13px;line-height:1.55}
+      @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .m-search{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:0 0 12px;box-shadow:0 4px 14px rgba(47,16,92,.05)}
+      .m-search:focus-within{border-color:var(--purple)}
+      .m-search svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:#8d8697;stroke-width:2;stroke-linecap:round}
+      .m-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;padding:12px 0;color:inherit}
+      .filterbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -15px 20px;padding:2px 15px 6px;scrollbar-width:none}
+      .filterbar::-webkit-scrollbar{display:none}
+      .filter{flex-shrink:0}
+      .course-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+      .course-card{min-height:0!important;padding:11px 10px;border-radius:16px}
+      .course-img{margin:-11px -10px 9px;height:66px;border-radius:14px 14px 0 0}
+      .courses::before{width:260px;height:260px}.courses::after{width:240px;height:240px}.courses .container::before{width:200px;height:200px}
+      .course-top{flex-direction:row;align-items:center;justify-content:space-between;gap:4px}
+      .course-code{font-size:10px;padding:4px 7px;border-radius:7px}
+      .duration{font-size:10.5px}
+      .course-card h3{font-size:13px;margin:7px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .course-card p{font-size:11px;line-height:1.45;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .card-actions{flex-direction:row;justify-content:space-between;align-items:center;gap:4px;padding-top:0;border-top:0}
+      .text-btn{padding:4px 0;font-size:11px;text-align:left}
+      .mini-btn{padding:7px 10px;font-size:10.5px}
+      .hide-sm{display:none}
+      .hit-list{gap:4px;margin:2px 0 8px}.hit-list span{display:none}.hit-list i{font-size:10px;padding:2px 6px}
+      .search-count{font-size:12px;margin:0}
+    }
+    @media(max-width:700px) and (prefers-reduced-motion:reduce){.splash{animation-delay:.6s}}
+    /* Communication & Typing Skills section */
+    .skills-block{margin-top:80px}
+    .skills-block:before{content:"";display:block;height:2px;max-width:520px;margin:0 auto 54px;background:linear-gradient(90deg,transparent,var(--pink),var(--yellow),var(--purple),transparent);border-radius:2px;opacity:.55}
+    .skills-head h2 em{font-style:normal;background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    @media(max-width:700px){.skills-block{margin-top:40px}.skills-block:before{margin-bottom:28px}}
+    /* About section */
+    .about{position:relative;overflow:hidden;background:radial-gradient(circle at 8% 10%,rgba(169,78,125,.08),transparent 40%),radial-gradient(circle at 95% 90%,rgba(255,229,0,.12),transparent 40%)}
+    .about-grid{grid-template-columns:1fr 1.1fr;gap:60px}
+    .about-visual{position:relative;display:grid;place-items:center;padding:34px;border-radius:32px;background:linear-gradient(150deg,#f6ecfb,#fdf3e1 60%,#fbe9f1);box-shadow:inset 0 0 0 1px rgba(38,8,124,.06)}
+    .about-ring{position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(38,8,124,.16)}
+    .about-visual:before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,229,0,.55),transparent 70%);filter:blur(10px)}
+    .about-badge{position:relative;z-index:1;display:block;width:100%;max-width:470px;height:auto;filter:drop-shadow(0 22px 34px rgba(38,8,124,.28))}
+    .about-float{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px rgba(38,8,124,.16);font-size:12px;line-height:1.25;color:var(--muted);font-weight:700}
+    .about-float b{color:var(--purple);font-weight:950}
+    .af-1{left:-12px;top:30px}.af-1 b{font-size:26px;line-height:1}
+    .af-2{right:-12px;bottom:34px}.af-2 span b{display:block;font-size:13px}
+    .af-2 svg{width:30px;height:30px;flex:none;padding:6px;border-radius:10px;background:var(--yellow);fill:none;stroke:var(--purple);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .about-copy h2{margin-bottom:12px}
+    .about-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;font-size:13px;font-weight:850;box-shadow:0 8px 20px rgba(38,8,124,.2)}
+    .about-tag i{font-style:normal;color:var(--yellow)}
+    .about-copy p{line-height:1.75;margin:14px 0}
+    .about-title+p{margin-top:20px}
+    .about-tech{margin:18px 0 6px;padding:16px 18px;border-radius:18px;background:#faf6fd;border:1px solid var(--line)}
+    .about-tech small{display:block;font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+    .about-tech div{display:flex;flex-wrap:wrap;gap:7px}
+    .about-tech i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--purple);background:#fff;border:1px solid #e4d8f2;padding:5px 11px;border-radius:999px}
+    .about-tech i:last-child{background:transparent;border-style:dashed;color:var(--muted)}
+    .about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}
+    .about-mv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
+    .mv-card{position:relative;overflow:hidden;display:flex;gap:18px;align-items:flex-start;padding:28px 28px 28px 26px;border-radius:24px;color:#fff;box-shadow:0 18px 40px -14px rgba(38,8,124,.45);transition:transform .3s}
+    .mv-card:hover{transform:translateY(-5px)}
+    .mv-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-70px;background:rgba(255,255,255,.09)}
+    .mv-mission{background:linear-gradient(135deg,#26087c,#5b2bc4)}
+    .mv-vision{background:linear-gradient(135deg,#6a1f5e,#a94e7d 60%,#d4657e)}
+    .mv-icon{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--yellow)}
+    .mv-icon svg{width:28px;height:28px;fill:none;stroke:var(--purple);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .mv-card span{display:block;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--yellow)}
+    .mv-card p{position:relative;z-index:1;margin:8px 0 0;font-size:17px;line-height:1.55;font-weight:700}
+    .about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(38,8,124,.06)}
+    .about-stats div{padding:22px 16px;text-align:center;border-right:1px dashed var(--line)}
+    .about-stats div:last-child{border:0}
+    .about-stats b{display:block;font-size:30px;line-height:1.1;font-weight:950;background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .about-stats span{font-size:12.5px;font-weight:750;color:var(--muted)}
+    @media(max-width:900px){
+      .about-grid{display:flex;flex-direction:column;gap:0;text-align:center}
+      .about-copy{display:contents}
+      .about-title{order:-2;display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
+      .about-title .kicker{display:inline-flex;align-items:center;gap:10px}
+      .about-title .kicker:before,.about-title .kicker:after{content:"";width:22px;height:2px;border-radius:2px;background:var(--pink);opacity:.6}
+      .about-copy h2{text-align:center;margin:8px 0 14px}
+      .about-visual{order:-1;max-width:560px;width:100%;margin:0 auto 26px}
+      .about-tech div,.about-actions{justify-content:center}
+    }
+    @media(max-width:700px){
+      .about-visual{padding:22px;border-radius:24px}
+      .about-float{padding:8px 11px;font-size:10.5px;border-radius:12px}.af-1{left:6px;top:10px}.af-1 b{font-size:20px}.af-2{right:6px;bottom:10px}.af-2 span b{font-size:11px}.af-2 svg{width:24px;height:24px;padding:4px}
+      .about-tag{font-size:11.5px;padding:6px 12px}
+      .about-copy p{font-size:14px}
+      .about-tech{padding:13px}.about-tech i{font-size:11.5px;padding:4px 9px}
+      .about-mv{grid-template-columns:1fr;gap:14px;margin-top:40px}
+      .mv-card{padding:20px;gap:14px;border-radius:18px}.mv-icon{width:44px;height:44px;border-radius:13px}.mv-icon svg{width:23px;height:23px}.mv-card p{font-size:15px}
+      .about-stats{grid-template-columns:1fr 1fr;margin-top:14px}
+      .about-stats div:nth-child(2){border-right:0}.about-stats div:nth-child(-n+2){border-bottom:1px dashed var(--line)}
+      .about-stats div{padding:16px 10px}.about-stats b{font-size:24px}.about-stats span{font-size:11.5px}
+    }
+    /* Achievers (completed students) */
+    @property --ach-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+    @keyframes achSpin{to{--ach-ang:360deg}}
+    .achievers{background:linear-gradient(180deg,var(--soft),#fff)}
+    .ach-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:340px;gap:22px}
+    .ach-card{--ach-ang:0deg;position:relative;border-radius:22px;padding:2.5px;background:conic-gradient(from var(--ach-ang),#26087c,#a94e7d,#ffe500,#2c9a8c,#5b2bc4,#26087c);
+      box-shadow:0 14px 32px -14px rgba(38,8,124,.45);animation:achSpin 5s linear infinite;transition:transform .3s,box-shadow .3s}
+    .ach-card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -14px rgba(38,8,124,.55),0 0 0 4px rgba(169,78,125,.12)}
+    .ach-card[hidden]{display:none}
+    .ach-card.reveal{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both,achSpin 5s linear infinite;animation-delay:calc(var(--d,0) * 80ms),0s}
+    .ach-in{position:relative;height:100%;border-radius:19.5px;overflow:hidden;background:#fff}
+    .ach-in::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+    .ach-card:hover .ach-in::after{transform:translateX(120%)}
+    .ach-photo{position:relative;display:block;width:100%;height:100%;padding:0;border:0;margin:0;cursor:zoom-in;background:#e9e1f0;overflow:hidden}
+    .ach-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+    .ach-type{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;background:#fff;color:var(--purple);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+    .ach-type.award{background:var(--yellow);color:#25124d}
+    .ach-zoom{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(20,8,43,.55);color:#fff;font-size:13px;backdrop-filter:blur(4px)}
+    .ach-big{grid-column:span 2}
+    .ach-big .ach-in{display:grid;grid-template-columns:minmax(0,44%) 1fr}
+    .ach-full{grid-column:1/-1}.ach-full .ach-in{grid-template-columns:minmax(0,30%) 1fr}
+    .ach-big .ach-cap{display:none}
+    .ach-info{position:relative;display:flex;flex-direction:column;justify-content:center;padding:24px 28px;background:radial-gradient(circle at 100% 0,rgba(255,229,0,.22),transparent 45%),#fff}
+    .ach-code{align-self:flex-start;font-size:11.5px;font-weight:950;color:var(--purple);background:#f2eafa;padding:6px 11px;border-radius:9px}
+    .ach-info h3{font-size:19px;line-height:1.3;margin:13px 0 8px;color:var(--ink)}
+    .ach-info p{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+    .ach-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:13px;border-top:1px dashed var(--line)}
+    .ach-done{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:850;color:#1f7a5c}
+    .ach-done i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#dff5ec;font-style:normal;font-size:10px}
+    .ach-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:3px;padding:56px 16px 15px;text-align:left;color:#fff;background:linear-gradient(180deg,transparent,rgba(20,8,43,.9) 55%)}
+    .ach-cap span{align-self:flex-start;font-size:10px;font-weight:950;letter-spacing:.5px;color:#25124d;background:var(--yellow);padding:3px 8px;border-radius:7px}
+    .ach-cap b{font-size:15px;line-height:1.3;margin-top:4px}
+    .ach-cap small{font-size:11.5px;color:#e3d9f1;font-weight:700}
+    .ach-more-wrap{display:flex;justify-content:center;margin-top:34px}
+    .ach-toggle{gap:10px}.ach-toggle b{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--yellow);color:#25124d}
+    .ach-toggle i{font-style:normal;transition:transform .3s}.ach-toggle[aria-expanded="true"] i{transform:rotate(180deg)}.ach-toggle[aria-expanded="true"] b{display:none}
+    @media(max-width:900px){
+      .ach-grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:16px;max-width:680px}
+      .ach-big,.ach-full{grid-column:1/-1;height:320px}
+      .ach-big .ach-in,.ach-full .ach-in{grid-template-columns:minmax(0,44%) 1fr}
+      .ach-small{height:320px}
+      .ach-info{padding:22px 22px}.ach-info h3{font-size:18px}
+    }
+    @media(max-width:600px){
+      /* mobile: every card is a small photo card, 2 per row */
+      .ach-grid{gap:12px}
+      .ach-card,.ach-big,.ach-full{grid-column:auto;height:250px;border-radius:18px;padding:2px}
+      .ach-in{border-radius:16px}
+      .ach-big .ach-in,.ach-full .ach-in{display:block}
+      .ach-info{display:none}
+      .ach-big .ach-cap{display:flex}
+      .ach-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+      .ach-type{top:9px;left:9px;font-size:9.5px;padding:4px 8px}
+      .ach-zoom{top:8px;right:8px;width:26px;height:26px;font-size:11px}
+      .ach-cap{padding:42px 10px 10px}.ach-cap b{font-size:12.5px}.ach-cap small{font-size:10.5px}.ach-cap span{font-size:9px}
+      .ach-more-wrap{margin-top:24px}
+    }
+    @media(max-width:360px){.ach-card,.ach-big,.ach-full{height:220px}}
+    @media (prefers-reduced-motion:reduce){.ach-card,.ach-card.reveal{animation:none}}
+    .lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(14,5,32,.92)}
+    .lb[hidden]{display:none}
+    .lb-fig{margin:0;max-width:min(560px,100%);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+    .lb-fig img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#14082b}
+    .lb-fig figcaption{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 20px 18px}
+    .lb-fig figcaption span{align-self:flex-start;font-size:11px;font-weight:950;color:var(--purple);background:#f2eafa;padding:4px 9px;border-radius:8px}
+    .lb-fig figcaption b{font-size:16px;color:var(--ink);padding-right:44px}
+    .lb-fig figcaption small{font-size:13px;line-height:1.6;color:var(--muted)}
+    .lb-fig figcaption em{position:absolute;top:16px;right:20px;font-style:normal;font-size:12px;font-weight:850;color:var(--pink)}
+    .lb-nav,.lb-close{flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+    .lb-nav{width:50px;height:50px;font-size:30px;line-height:1}.lb-nav:hover,.lb-close:hover{background:var(--yellow);color:#25124d}
+    .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;font-size:28px}
+    @media(max-width:600px){
+      .lb{padding:56px 10px 70px;gap:0}
+      .lb-nav{position:absolute;bottom:14px;width:46px;height:46px}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}
+      .lb-close{top:10px;right:10px}
+      .lb-fig img{max-height:58vh}
+    }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="10" r="2.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol></defs></svg>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-center"><img src="images/csc-logo.png" alt="CSC Computer Software College" width="220" height="124"><div class="splash-bar"><i></i></div></div>
+    <div class="splash-foot">© <span class="yr"></span> CSC Computer Software College. All rights reserved.</div>
+  </div>
+  <header>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="CSC home">
+        <img src="images/csc-logo.png" alt="CSC Computer Software College logo" width="200" height="112" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span class="brand-fallback">CSC</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks">
+        <div class="drawer-head"><img src="images/csc-logo.png" alt="CSC" width="110" height="62"><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
+        <span class="drawer-label">Menu</span>
+        <a href="#home" data-page="home"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Home</span></a><a href="#about" data-page="about"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>About</span></a><a href="#courses" data-page="courses"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg></span><span>Courses</span></a><a href="#why" data-page="why"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span>Why CSC</span></a><a href="#achievers" data-page="achievers"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span>Achievers</span></a><a href="#contact" data-page="contact"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Contact</span></a>
+        <a class="btn btn-primary" href="#admission" data-page="admission">Apply Now<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="drawer-call" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call 93631 10033</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Learn • Practice • Grow</span>
+          <h1>Build Your Future with <span>Digital Skills.</span></h1>
+          <p>Learn computer applications, full stack development, Artificial Intelligence, Data Science, cloud computing, cybersecurity and accounting through career-focused computer training.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#courses">Explore Courses →</a><a class="btn btn-outline" href="#admission">Enquire for Admission</a></div>
+          <div class="hero-note"><span>✦</span><span><b>14 career-oriented courses</b><br>Find a course that matches your learning goals.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-blocks">
+            <div class="hb hb-main">
+              <span class="hb-live"><i></i>Our Proud Achievers</span>
+              <div class="hb-photo">
+                <img src="images/csc-achievers.jpg" alt="CSC students receiving awards at the SAT Kalvi Thiruvizha ceremony" width="1200" height="831">
+                <div class="hb-photo-text">
+                  <span class="hbp-kicker">Trusted by learners</span>
+                  <strong>1000<em>+</em></strong>
+                  <span class="hbp-sub">Students Successfully Completed</span>
+                </div>
+              </div>
+              <div class="hb-caption"><b>Certified &amp; career-ready</b><span>Celebrating our award-winning students</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats"><div class="container stats-grid">
+      <div class="stat"><strong>14</strong><span>Specialized Courses</span></div>
+      <div class="stat"><strong>90–450</strong><span>Course Hours</span></div>
+      <div class="stat"><strong>Practical</strong><span>Skill-focused Learning</span></div>
+    </div></div>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual">
+            <div class="about-ring" aria-hidden="true"></div>
+            <img class="about-badge" src="images/csc-about-badge.webp" alt="CSC Computer Software College highlights: expert trainers, job-oriented training with placement support, practical training with real-time projects, 40+ workshops, 15+ years of excellence, flexible batches, ISO 9001:2015 certified" loading="lazy" width="760" height="753">
+            <div class="about-float af-1"><b>15+</b><span>Years of<br>Excellence</span></div>
+            <div class="about-float af-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>ISO 9001 : 2015</b>Certified Institution</span></div>
+          </div>
+          <div class="about-copy">
+            <div class="about-title">
+              <span class="kicker">About us</span>
+              <h2>CSC Computer Education</h2>
+              <span class="about-tag"><i>✦</i> AI-Powered Advanced IT Training Centre</span>
+            </div>
+            <p>We are committed to providing quality computer education and advanced IT training through practical-oriented learning. Our goal is to equip students, graduates and job seekers with the technical skills needed to succeed in today's digital world.</p>
+            <div class="about-tech"><small>We offer professional training in</small>
+              <div><i>Artificial Intelligence</i><i>Data Science</i><i>Python</i><i>Java</i><i>Full Stack Development</i><i>Cloud Computing</i><i>Cyber Security</i><i>&amp; other emerging technologies</i></div>
+            </div>
+            <p>Our training focuses on practical sessions, project-based learning and real-world applications to help students develop technical knowledge, gain hands-on experience and build confidence.</p>
+            <div class="about-actions"><a class="btn btn-purple" href="#courses">Discover our courses →</a></div>
+          </div>
+        </div>
+
+        <div class="about-mv">
+          <article class="mv-card mv-mission"><div class="mv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><span>Our Mission</span><p>To empower learners with practical knowledge, advanced technology skills and career opportunities.</p></div></article>
+          <article class="mv-card mv-vision"><div class="mv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><span>Our Vision</span><p>To become a trusted centre for technology education and future-ready skill development.</p></div></article>
+        </div>
+
+        <div class="about-stats">
+          <div><b>15+</b><span>Years of excellence</span></div>
+          <div><b>40+</b><span>Workshops with practical training</span></div>
+          <div><b>2</b><span>Training centres</span></div>
+          <div><b>ISO</b><span>9001 : 2015 certified</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses" id="courses">
+      <div class="container">
+        <div class="m-hero-bar">
+          <div class="mhb-text"><span class="mhb-tag"><i></i>Admissions Open</span><b>Build Your Future with <em>Digital Skills.</em></b><small>12 computer courses + 2 skill courses</small></div>
+          <a class="mhb-btn" href="#admission">Enquire<span>→</span></a>
+        </div>
+        <div class="section-head"><span class="kicker">Our programmes</span><h2>Find the Right Course for You</h2><p>Explore all 12 computer courses listed in the CSC course brochure. Select a course to view its duration and syllabus. Select a course to view its duration and syllabus.</p></div>
+        <div class="m-search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="courseSearch" placeholder="Search courses, e.g. Python, Tally" aria-label="Search courses" autocomplete="off">
+        </div>
+        <div class="filterbar" id="filters">
+          <button class="filter active" data-filter="all">All Courses</button>
+          <button class="filter" data-filter="applications">Computer Applications</button>
+          <button class="filter" data-filter="development">Programming & Development</button>
+          <button class="filter" data-filter="data">AI & Data Analytics</button>
+          <button class="filter" data-filter="cloud">Cloud Computing</button>
+          <button class="filter" data-filter="security">Cybersecurity</button>
+          <button class="filter" data-filter="accounting">Accounting</button>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+
+        <div class="skills-block" id="skills">
+          <div class="section-head skills-head">
+            <span class="kicker">Beyond computers</span>
+            <h2>Communication &amp; <em>Typing Skills</em></h2>
+            <p>Two practical skill courses that boost every career: type faster and more accurately, and speak English with confidence in interviews, at work and in everyday life.</p>
+          </div>
+          <div class="course-grid" id="skillsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="container">
+        <div class="section-head"><span class="kicker">The CSC approach</span><h2>Why Choose CSC?</h2><p>Everything you need to learn with confidence and build a strong future career.</p></div>
+        <div class="why-grid">
+          <article class="why-card"><span class="why-num">01</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>AI-Powered Learning</h3><p>Learn with modern AI tools that make studying smarter, faster and more engaging.</p></article>
+          <article class="why-card"><span class="why-num">02</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>100% Practical-Oriented Training</h3><p>Every class is hands-on, so you learn by doing on the computer, not just by listening.</p></article>
+          <article class="why-card"><span class="why-num">03</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Project-Based Training</h3><p>Build complete projects as you learn, turning each topic into practical work.</p></article>
+          <article class="why-card"><span class="why-num">04</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Real-Time Project Experience</h3><p>Work on real-time projects that show you how skills are used in the workplace.</p></article>
+          <article class="why-card"><span class="why-num">05</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg></div><h3>Basic to Advanced Courses</h3><p>Start from the basics and progress step by step to advanced level at your own pace.</p></article>
+          <article class="why-card"><span class="why-num">06</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>Industry-Relevant Skills</h3><p>Gain the skills employers look for today, aligned with current industry needs.</p></article>
+          <article class="why-card"><span class="why-num">07</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>Experienced Trainers</h3><p>Learn from knowledgeable and experienced trainers with practical teaching guidance.</p></article>
+          <article class="why-card"><span class="why-num">08</span><div class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Career Guidance &amp; Placement Assistance</h3><p>Get career guidance, interview preparation and placement support for your next step.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="achievers" id="achievers">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Our proud achievers</span><h2>Our Successful Students</h2><p>Every certificate is a milestone. Meet some of the learners who completed their courses at CSC and moved forward with new skills and confidence.</p></div>
+        <div class="ach-grid" id="achGrid"></div>
+        <div class="ach-more-wrap"><button class="btn btn-purple ach-toggle" id="achToggle" type="button" aria-expanded="false"><span>View all achievers</span><b id="achCount"></b><i aria-hidden="true">↓</i></button></div>
+      </div>
+    </section>
+    <div class="lb" id="achLb" role="dialog" aria-modal="true" aria-label="Student photo" hidden>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCode"></span><b id="lbTitle"></b><small id="lbText"></small><em id="lbNum"></em></figcaption></figure>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+    </div>
+
+    <section id="admission">
+      <div class="container admission-wrap">
+        <div>
+          <span class="eyebrow">Start your learning journey</span>
+          <h2>Take the next step towards your goals.</h2>
+          <p>Send an enquiry and the CSC team can discuss the course you are interested in. Ask about current batches, fees and admission availability directly.</p>
+          <div class="steps"><div class="step"><b>1</b><span>Choose a course from the programme list.</span></div><div class="step"><b>2</b><span>Submit your enquiry with your contact details.</span></div><div class="step"><b>3</b><span>Contact CSC to confirm admission information.</span></div></div>
+        </div>
+        <form class="enquiry" id="enquiryForm">
+          <h3>Admission Enquiry</h3>
+          <div class="field"><label for="studentName">Student name *</label><input id="studentName" name="name" required placeholder="Enter your full name"></div>
+          <div class="field"><label for="studentPhone">Mobile number *</label><input id="studentPhone" name="phone" required inputmode="tel" pattern="[0-9+() -]{8,16}" placeholder="Enter mobile number"></div>
+          <div class="field"><label for="studentEmail">Email address</label><input id="studentEmail" name="email" type="email" placeholder="name@example.com"></div>
+          <div class="field"><label for="courseSelect">Interested course *</label><select id="courseSelect" name="course" required><option value="">Select a course</option></select></div>
+          <div class="field"><label for="studentMessage">Message</label><textarea id="studentMessage" name="message" placeholder="Any questions about the course?"></textarea></div>
+          <button class="btn btn-primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Send Enquiry on WhatsApp</button>
+          <p class="form-note">Your enquiry will open WhatsApp with the details you entered. It is not stored on this website.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="kicker">Get in touch</span><h2>Let's talk about your future.</h2>
+          <p>Have questions about course content, duration or admission? Contact CSC directly.</p>
+          <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div><div><small>Call the institute</small><b><a href="tel:+919363110033">93631 10033</a></b></div></div>
+          <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></div><div><small>WhatsApp enquiries</small><b><a href="https://wa.me/919363110033" target="_blank" rel="noopener">Chat with CSC</a></b></div></div>
+          <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><small>Our centres</small><b>Tisaiyanvilai &amp; Sathankulam</b></div></div>
+        </div>
+        <div class="contact-panel">
+          <div class="branches">
+            <span class="branches-title">Our Training Centres</span>
+            <div class="branch-grid">
+              <article class="branch-card">
+                <div class="branch-head"><span class="branch-pin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h4>Tisaiyanvilai</h4></div>
+                <p>#135, Upstairs, Jumbo Bakery,<br>Near Bus Stand.</p>
+                <a class="branch-call" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>93631 10033</a>
+              </article>
+              <article class="branch-card">
+                <div class="branch-head"><span class="branch-pin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h4>Sathankulam</h4></div>
+                <p>193/2, Upstairs, Andavar Arisi Mandi,<br>Main Road.</p>
+                <a class="branch-call" href="tel:+918778050033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>87780 50033</a>
+              </article>
+            </div>
+          </div>
+          <div class="get-started">
+            <h3>Ready to get started?</h3>
+            <p>Call or message the institute to confirm the latest course information, fees, batch timings and location.</p>
+            <div class="contact-actions"><a class="btn btn-purple" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call Now</a><a class="btn btn-primary" href="https://wa.me/919363110033?text=Hello%20CSC%2C%20I%20would%20like%20to%20know%20about%20your%20courses." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="footer-logo" href="#home" aria-label="CSC home"><img src="images/csc-logo.png" alt="CSC Computer Software College logo" loading="lazy" width="170" height="96"></a><h3>CSC Computer Software College</h3><p>Learn computer applications, programming and emerging technology skills. Explore our courses and contact us for admission information.</p></div>
+        <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About CSC</a><a href="#courses">Our Courses</a><a href="#admission">Admission Enquiry</a></div>
+        <div><h4>Contact</h4><a class="f-ico" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>93631 10033</a><a class="f-ico" href="https://wa.me/919363110033" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="#contact">Contact Section</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> CSC Computer Software College. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="modal eq-modal" id="enqModal" role="dialog" aria-modal="true" aria-labelledby="eqTitle">
+    <form class="eq-box" id="enqPopupForm" novalidate>
+      <button class="eq-close" id="enqClose" type="button" aria-label="Close">×</button>
+      <div class="eq-head">
+        <div class="eq-art" id="eqArt"></div>
+        <div><span class="eq-kicker">Admission Enquiry</span><h3 id="eqTitle">Enquire about a course</h3><small id="eqSub"></small></div>
+      </div>
+      <div class="eq-body">
+        <div class="field"><label for="eqName">Student name *</label><input id="eqName" name="name" required autocomplete="name" placeholder="Enter your full name"></div>
+        <div class="eq-row">
+          <div class="field"><label for="eqPhone">Mobile number *</label><input id="eqPhone" name="phone" required inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,16}" placeholder="Enter mobile number"></div>
+          <div class="field"><label for="eqEmail">Email address</label><input id="eqEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+        </div>
+        <div class="field"><label for="eqCourse">Interested course *</label><select id="eqCourse" name="course" required><option value="">Select a course</option></select><div class="eq-locked" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="eqLockedText"></span></div></div>
+        <div class="field"><label for="eqMessage">Message</label><textarea id="eqMessage" name="message" rows="2" placeholder="Any questions about the course?"></textarea></div>
+        <button class="eq-send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20.5Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>Send Enquiry on WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with your details. Nothing is stored on this website.</p>
+      </div>
+    </form>
+  </div>
+  <div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const courses = [
+      {code:"HDCA",name:"Honours Diploma in Computer Application",hours:450,category:"applications",description:"Computer fundamentals, office applications, web basics and digital tools.",syllabus:["Windows","MS Office","HTML5","CSS3","MySQL","Digital Marketing","ChatGPT","Electives: Typing, Advanced Excel, C, C++ and Python"]},
+      {code:"HDFD",name:"Honours Diploma in Full Stack Developer",hours:450,category:"development",description:"A broad programme covering programming, frontend, backend and database technologies.",syllabus:["C","C++","Java","Python","HTML5","CSS3","Bootstrap","Advanced JavaScript","React JS","MySQL","MongoDB","Git","Electives: Django and Spring Boot"]},
+      {code:"DCA",name:"Diploma in Computer Application",hours:225,category:"applications",description:"Computer applications, office productivity tools and introductory programming electives.",syllabus:["Windows","MS Office (Word, Excel, PowerPoint)","ChatGPT","TallyPrime","Electives: C, C++ and Python"]},
+      {code:"ADCA",name:"Advanced Diploma in Computer Application",hours:225,category:"applications",description:"Programming foundations with a focus on C, object-oriented concepts, Java and Python.",syllabus:["C Language","OOPS using C++","Java","Python"]},
+      {code:"ADAD",name:"Advanced Diploma in AI & Data Science",hours:150,category:"data",description:"Explore Python data tools, machine learning libraries and AI foundations.",syllabus:["Python","NumPy","Pandas","Matplotlib","MySQL","MongoDB","Scikit-learn","TensorFlow","Keras"]},
+      {code:"DCC",name:"Diploma in Cloud Computing",hours:150,category:"cloud",description:"Introduction to big-data and cloud ecosystem technologies and platforms.",syllabus:["Hadoop","Pig","Oozie","Spark","Hive","HBase","Docker","Kubernetes"]},
+      {code:"DBDA",name:"Diploma in Big Data Analytics",hours:150,category:"data",description:"Data analysis and visualization topics alongside big-data tools.",syllabus:["Python","NumPy","Pandas","Matplotlib","Plotly","Hadoop","Spark","Scikit-learn"]},
+      {code:"DCE",name:"Diploma in Cybersecurity & Ethical Hacking",hours:150,category:"security",description:"Study cybersecurity fundamentals, security workflows and cyber laws and ethics.",syllabus:["Kali Linux","Ubuntu","Python","Cybersecurity Fundamentals","Ethical Hacking Workflow","Web Application Security","Network Security","Defensive Security","Cyber Laws & Ethics"]},
+      {code:"DFPD",name:"Diploma in Full Stack Python Developer",hours:150,category:"development",description:"Full stack web development topics using modern frontend and Python backend tools.",syllabus:["HTML5","CSS3","Bootstrap","Advanced JavaScript","React JS","Python","MySQL","MongoDB","Django","Git"]},
+      {code:"ADDA",name:"Advanced Diploma in Data Analytics",hours:150,category:"data",description:"Analytics programme covering spreadsheets, databases, visualization and Python data tools.",syllabus:["Advanced Excel","MySQL","MongoDB","Matplotlib","Power BI","Python","NumPy","Pandas"]},
+      {code:"ADR",name:"Advanced Diploma in Data Analyst Using R",hours:150,category:"data",description:"Data preparation, visualization, exploratory analysis and modelling using R.",syllabus:["Advanced Excel for Data Analysis","R Programming","Data Handling & Cleaning in R","Visualizations & EDA","Regression & Analytics Modelling using R and Shiny"]},
+      {code:"TallyPrime",name:"Certified Computer Accountant (CCA)",hours:115,category:"accounting",description:"Accounting and business operations topics using TallyPrime and related tools.",syllabus:["Introduction to TallyPrime","Tally Vouchers","Reports","Banking","BRS","Cost Centre","Job Costing","Advanced Accounting & Inventory","Point of Sales","GST","TDS & TCS","Payroll","Project"]}
+    ];
+
+    // Communication & Typing Skills: shown in their own section below the computer courses
+    const skillCourses = [
+      {code:"TWC",name:"Certificate in Typewriting (English & Tamil)",hours:120,category:"communication",badge:"Exam & Job Ready",idealFor:["School & college students","Job seekers","Office staff","Typing exam aspirants"],description:"Master touch-typing in English and Tamil. Build speed, accuracy and confidence for exams, office work and data entry jobs.",syllabus:["Keyboard Familiarisation & Posture","Home Row & Touch-Typing Technique","Finger Drills & Key Reach","English Typing","Tamil Typing (Unicode)","Speed Building (WPM)","Accuracy & Error Control","Letters, Statements & Tables","Data Entry Practice","Speed Tests & Mock Exams"]},
+      {code:"SEC",name:"Spoken English & Communication Skills",hours:90,category:"communication",badge:"Speak with Confidence",idealFor:["Students","Freshers","Working professionals","Homemakers"],description:"Speak English fluently and confidently through grammar, vocabulary, pronunciation and real-life conversation practice for interviews, work and everyday life.",syllabus:["Grammar Essentials","Vocabulary Building","Pronunciation & Accent","Sentence Formation","Daily Conversation Practice","Listening Skills","Public Speaking","Group Discussion","Interview Skills","Email & Business Communication","Personality Development"]}
+    ];
+    const allCourses = [...courses, ...skillCourses];
+
+    const topicInfo = {
+      "Windows":"Using the Windows operating system: files and folders, settings, and everyday computer tasks.",
+      "MS Office":"Word for documents, Excel for spreadsheets and PowerPoint for presentations.",
+      "MS Office (Word, Excel, PowerPoint)":"Create documents in Word, work with data and formulas in Excel, and build presentations in PowerPoint.",
+      "HTML5":"Structure web pages with HTML5 elements, links, images, tables and forms.",
+      "CSS3":"Style web pages with colours, layouts, Flexbox, Grid and responsive design.",
+      "MySQL":"Relational databases: creating tables and writing SQL queries to store and retrieve data.",
+      "MongoDB":"NoSQL document database: storing, querying and managing JSON-style data.",
+      "Digital Marketing":"Online marketing basics: social media, SEO, content and digital campaigns.",
+      "ChatGPT":"Using AI assistants effectively, with good prompts for study, work and productivity.",
+      "Typing":"Touch-typing practice to build keyboard speed and accuracy.",
+      "Advanced Excel":"Advanced formulas, lookups, pivot tables, charts and data analysis in Excel.",
+      "C":"Programming fundamentals in C: variables, loops, functions, arrays and pointers.",
+      "C Language":"Programming fundamentals in C: variables, loops, functions, arrays and pointers.",
+      "C++":"Object-oriented programming in C++: classes, objects, inheritance and polymorphism.",
+      "OOPS using C++":"Object-oriented concepts (classes, inheritance, polymorphism, encapsulation) using C++.",
+      "Java":"Core Java programming: OOP concepts, collections, exception handling and applications.",
+      "Python":"Python programming: syntax, data types, functions, modules and problem solving.",
+      "Bootstrap":"Build responsive, mobile-friendly layouts quickly with the Bootstrap framework.",
+      "Advanced JavaScript":"Make pages interactive with the DOM, events, ES6+ features, async code and APIs.",
+      "React JS":"Build modern user interfaces with React components, props, state and hooks.",
+      "Git":"Version control with Git: commits, branches, merging and working with GitHub.",
+      "Django":"Python web framework for building secure, database-driven web applications.",
+      "Spring Boot":"Java framework for building backend applications and REST APIs.",
+      "TallyPrime":"Computerised accounting with TallyPrime: ledgers, vouchers and reports.",
+      "NumPy":"Numerical computing in Python with fast arrays and mathematical operations.",
+      "Pandas":"Load, clean, transform and analyse tabular data with Pandas DataFrames.",
+      "Matplotlib":"Create charts and graphs in Python to visualise data.",
+      "Plotly":"Build interactive charts and dashboards with Plotly.",
+      "Scikit-learn":"Machine learning in Python: regression, classification, clustering and model evaluation.",
+      "TensorFlow":"Build and train deep learning models with TensorFlow.",
+      "Keras":"High-level API for designing neural networks quickly and simply.",
+      "Hadoop":"Distributed storage and processing of big data with HDFS and MapReduce.",
+      "Pig":"Process large datasets on Hadoop using the Pig Latin scripting language.",
+      "Oozie":"Schedule and manage Hadoop job workflows.",
+      "Spark":"Fast, in-memory big data processing and analytics with Apache Spark.",
+      "Hive":"Query big data stored in Hadoop using SQL-like HiveQL.",
+      "HBase":"Column-oriented NoSQL database on Hadoop for large-scale data.",
+      "Docker":"Package and run applications in containers for consistent deployment.",
+      "Kubernetes":"Deploy, scale and manage containerised applications.",
+      "Kali Linux":"Linux distribution with security tools used for penetration testing.",
+      "Ubuntu":"Using Linux: the command line, file system, users and system administration.",
+      "Cybersecurity Fundamentals":"Core security concepts: threats, vulnerabilities, attacks and protection.",
+      "Ethical Hacking Workflow":"Phases of ethical hacking: reconnaissance, scanning, exploitation and reporting.",
+      "Web Application Security":"Common web vulnerabilities (such as SQL injection and XSS) and how to prevent them.",
+      "Network Security":"Protecting networks with firewalls, protocols, monitoring and secure configuration.",
+      "Defensive Security":"Detecting, responding to and preventing attacks to keep systems safe.",
+      "Cyber Laws & Ethics":"IT laws, cybercrime and the ethical responsibilities of security professionals.",
+      "Power BI":"Build interactive dashboards and business reports with Microsoft Power BI.",
+      "Advanced Excel for Data Analysis":"Use Excel formulas, pivot tables and charts to analyse data.",
+      "R Programming":"R language basics: data types, vectors, data frames and functions.",
+      "Data Handling & Cleaning in R":"Import, clean and prepare datasets for analysis in R.",
+      "Visualizations & EDA":"Explore data and find patterns with charts and exploratory data analysis.",
+      "Regression & Analytics Modelling using R and Shiny":"Build regression and predictive models, and interactive Shiny web apps.",
+      "Introduction to TallyPrime":"Getting started with TallyPrime: company creation, ledgers and groups.",
+      "Tally Vouchers":"Record transactions with payment, receipt, sales, purchase and journal vouchers.",
+      "Reports":"Generate balance sheets, profit & loss, day books and other financial reports.",
+      "Banking":"Manage bank transactions, cheques and payments in Tally.",
+      "BRS":"Bank Reconciliation Statement: match company books with bank statements.",
+      "Cost Centre":"Track income and expenses by department, project or cost centre.",
+      "Job Costing":"Track the costs and profitability of individual jobs or projects.",
+      "Advanced Accounting & Inventory":"Stock items, godowns, batches, orders and advanced accounting features.",
+      "Point of Sales":"Retail billing and invoicing with the POS feature in Tally.",
+      "GST":"Goods and Services Tax: GST setup, invoices, returns and compliance in Tally.",
+      "TDS & TCS":"Tax Deducted and Tax Collected at Source: configuration and entries.",
+      "Payroll":"Employee records, salary structures, attendance and payroll processing.",
+      "Project":"A practical project applying everything learned to real business scenarios.",
+      "Keyboard Familiarisation & Posture":"Learn the keyboard layout, correct sitting posture, hand position and healthy typing habits.",
+      "Home Row & Touch-Typing Technique":"Type without looking at the keys, starting from the home row (ASDF JKL;) with the right finger for every key.",
+      "Finger Drills & Key Reach":"Step-by-step drills for the top, bottom and number rows to build finger memory and smooth key reach.",
+      "English Typing":"Type English words, sentences and passages with correct spacing, capitals and punctuation.",
+      "Tamil Typing (Unicode)":"Type in Tamil using a standard Unicode keyboard layout for documents, forms and official work.",
+      "Speed Building (WPM)":"Timed practice sessions to steadily increase your typing speed in words per minute.",
+      "Accuracy & Error Control":"Reduce mistakes, fix errors quickly and keep a high accuracy percentage at speed.",
+      "Letters, Statements & Tables":"Type formal letters, statements and tabular matter in the correct layout and format.",
+      "Data Entry Practice":"Fast, accurate entry of names, numbers and records, as done in real office and data entry jobs.",
+      "Speed Tests & Mock Exams":"Regular timed speed tests and mock exams to track progress and prepare for typing exams.",
+      "Grammar Essentials":"Tenses, articles, prepositions and sentence rules explained simply so you speak and write correctly.",
+      "Vocabulary Building":"Learn useful everyday and professional words, phrases and idioms, and how to use them naturally.",
+      "Pronunciation & Accent":"Speak clearly with correct sounds, word stress and intonation for a neutral, confident accent.",
+      "Sentence Formation":"Build correct sentences quickly in English, moving from thinking in your mother tongue to thinking in English.",
+      "Daily Conversation Practice":"Role-plays for real situations: introductions, shopping, phone calls, travel and small talk.",
+      "Listening Skills":"Understand spoken English from conversations, videos and audio clips, and respond with confidence.",
+      "Public Speaking":"Overcome stage fear and give short talks and presentations with confidence and clarity.",
+      "Group Discussion":"Share ideas, agree and disagree politely, and lead discussions, as in GD rounds.",
+      "Interview Skills":"Self-introduction, common interview questions, mock interviews and body language for job success.",
+      "Email & Business Communication":"Write clear, professional emails and messages and communicate well at the workplace.",
+      "Personality Development":"Build confidence, positive body language, etiquette and soft skills for personal and career growth."
+    };
+
+    const artColors = {HDCA:["#26087c","#6a2fc0"],HDFD:["#1e0a6e","#a94e7d"],DCA:["#3a1592","#7b4fd6"],ADCA:["#2b0f7a","#c0587f"],ADAD:["#14093f","#5b2bc4"],DCC:["#1b4fbf","#5b8cf0"],DBDA:["#22106e","#2f7fc2"],DCE:["#120a2e","#4b1b91"],DFPD:["#4b1b91","#a94e7d"],ADDA:["#26087c","#2c9a8c"],ADR:["#1d3c8c","#7b4fd6"],TallyPrime:["#5a1f6e","#d4657e"],TWC:["#0f3d6e","#2c9a8c"],SEC:["#6a1f5e","#e07a4f"]};
+    const Y="#ffe500", W="#fff", P="#26087c";
+    const monitor = `<rect x="80" y="22" width="80" height="56" rx="6" fill="rgba(255,255,255,.12)"/><path d="M112 78v10M128 78v10M102 90h36"/>`;
+    const browser = (x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="rgba(255,255,255,.12)"/><path d="M${x} ${y+12}h${w}"/><circle cx="${x+8}" cy="${y+6}" r="1.6" fill="${W}"/><circle cx="${x+15}" cy="${y+6}" r="1.6" fill="${W}"/><circle cx="${x+22}" cy="${y+6}" r="1.6" fill="${Y}" stroke="${Y}"/>`;
+    const artDraw = {
+      HDCA: `${monitor}<rect x="90" y="31" width="26" height="17" rx="2" fill="${Y}" stroke="none"/><rect x="122" y="31" width="28" height="17" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/><rect x="90" y="53" width="26" height="17" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/><rect x="122" y="53" width="28" height="17" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/>
+        <rect x="170" y="36" width="32" height="42" rx="4" fill="${W}"/><path d="M177 47h18M177 55h18M177 63h12" stroke="${P}"/><path d="M60 40l6 6-6 6M60 68h14" stroke="${Y}"/>`,
+      HDFD: `${browser(46,24,96,70)}<text x="94" y="74" font-size="26" font-weight="800" fill="${Y}" stroke="none" text-anchor="middle" font-family="monospace">&lt;/&gt;</text>
+        <path d="M142 59h16" stroke-dasharray="3 4"/><rect x="158" y="32" width="46" height="16" rx="4" fill="rgba(255,255,255,.15)"/><rect x="158" y="52" width="46" height="16" rx="4" fill="rgba(255,255,255,.15)"/><rect x="158" y="72" width="46" height="16" rx="4" fill="rgba(255,255,255,.15)"/><circle cx="167" cy="40" r="2" fill="${Y}" stroke="none"/><circle cx="167" cy="60" r="2" fill="${Y}" stroke="none"/><circle cx="167" cy="80" r="2" fill="${Y}" stroke="none"/>`,
+      DCA: `${monitor}<path d="M88 40h64M88 51h64M88 62h64M106 30v40M124 30v40M142 30v40" stroke-width="1.6" opacity=".8"/><rect x="107" y="41" width="16" height="9" fill="${Y}" stroke="none"/>
+        <rect x="174" y="40" width="30" height="40" rx="4" fill="${W}"/><rect x="180" y="62" width="5" height="12" fill="${P}" stroke="none"/><rect x="188" y="54" width="5" height="20" fill="#a94e7d" stroke="none"/><rect x="196" y="46" width="5" height="28" fill="${P}" stroke="none"/>`,
+      ADCA: `<rect x="56" y="22" width="128" height="76" rx="9" fill="rgba(0,0,0,.28)"/><path d="M56 36h128"/><circle cx="66" cy="29" r="1.8" fill="${W}"/><circle cx="74" cy="29" r="1.8" fill="${W}"/>
+        <path d="M70 52l9 7-9 7" stroke="${Y}"/><path d="M86 67h14"/><path d="M70 80h40M70 88h26" stroke-width="2.5" opacity=".7"/><text x="152" y="76" font-size="30" font-weight="800" fill="${Y}" stroke="none" text-anchor="middle" font-family="monospace">{ }</text>`,
+      ADAD: (()=>{const a=[[70,34],[70,60],[70,86]],b=[[120,26],[120,48],[120,72],[120,94]],c=[[170,46],[170,76]];let l="";a.forEach(p=>b.forEach(q=>l+=`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`));b.forEach(p=>c.forEach(q=>l+=`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`));
+        return `<path d="${l}" stroke-width="1.3" opacity=".5"/>${[...a,...b].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${W}" stroke="none"/>`).join("")}${c.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${Y}" stroke="none"/>`).join("")}<path d="M200 24v14M193 31h14M40 82v10M35 87h10" stroke="${Y}"/>`})(),
+      DCC: `<g fill="${W}" stroke="none"><circle cx="100" cy="56" r="18"/><circle cx="125" cy="46" r="24"/><circle cx="150" cy="58" r="16"/><rect x="88" y="56" width="72" height="18" rx="9"/></g>
+        <path d="M124 68V50m-7 7l7-7 7 7" stroke="${P}"/><path d="M98 74v14M124 74v14M150 74v14" stroke-dasharray="3 3"/><g fill="${Y}" stroke="none"><rect x="88" y="88" width="20" height="13" rx="3"/><rect x="114" y="88" width="20" height="13" rx="3"/><rect x="140" y="88" width="20" height="13" rx="3"/></g>`,
+      DBDA: `<ellipse cx="86" cy="32" rx="24" ry="8" fill="rgba(255,255,255,.2)"/><path d="M62 32v52c0 4.4 10.7 8 24 8s24-3.6 24-8V32M62 50c0 4.4 10.7 8 24 8s24-3.6 24-8M62 67c0 4.4 10.7 8 24 8s24-3.6 24-8"/>
+        <path d="M132 92h64M132 92V28"/><g stroke="none"><rect x="140" y="64" width="10" height="28" rx="2" fill="${W}"/><rect x="155" y="50" width="10" height="42" rx="2" fill="${Y}"/><rect x="170" y="38" width="10" height="54" rx="2" fill="${W}"/><rect x="185" y="56" width="10" height="36" rx="2" fill="${Y}"/></g>`,
+      DCE: `<text x="48" y="48" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">1010</text><text x="40" y="84" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">0110</text><text x="166" y="40" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">1101</text><text x="172" y="90" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">0011</text>
+        <path d="M120 16l34 12v28c0 24-15 38-34 46-19-8-34-22-34-46V28z" fill="rgba(255,255,255,.14)"/><path d="M112 58v-7a8 8 0 0 1 16 0v7" stroke="${Y}"/><rect x="106" y="58" width="28" height="22" rx="4" fill="${Y}" stroke="none"/><circle cx="120" cy="68" r="3" fill="${P}" stroke="none"/>`,
+      DFPD: `${browser(48,22,118,76)}<rect x="56" y="42" width="24" height="48" rx="3" fill="rgba(255,255,255,.3)" stroke="none"/><rect x="86" y="42" width="72" height="20" rx="3" fill="${Y}" stroke="none"/><rect x="86" y="68" width="34" height="22" rx="3" fill="rgba(255,255,255,.3)" stroke="none"/><rect x="124" y="68" width="34" height="22" rx="3" fill="rgba(255,255,255,.3)" stroke="none"/>
+        <circle cx="184" cy="80" r="20" fill="${W}" stroke="none"/><text x="184" y="87" font-size="18" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">Py</text>`,
+      ADDA: `<rect x="50" y="22" width="140" height="76" rx="9" fill="rgba(255,255,255,.12)"/><circle cx="86" cy="60" r="20" fill="${W}" stroke="none"/><path d="M86 60V40a20 20 0 0 1 19 26z" fill="${Y}" stroke="none"/>
+        <path d="M118 88h60" stroke-width="2"/><g stroke="none"><rect x="122" y="66" width="8" height="22" rx="2" fill="${W}"/><rect x="135" y="56" width="8" height="32" rx="2" fill="${Y}"/><rect x="148" y="46" width="8" height="42" rx="2" fill="${W}"/><rect x="161" y="36" width="8" height="52" rx="2" fill="${Y}"/></g>`,
+      ADR: `<path d="M58 94h124M58 94V26"/><path d="M58 86L178 34" stroke-dasharray="4 5" opacity=".6"/><path d="M58 82l26-16 22 8 26-26 30-14" stroke="${Y}"/>${[[58,82],[84,66],[106,74],[132,48],[162,34]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${W}" stroke="none"/>`).join("")}
+        <circle cx="196" cy="78" r="18" fill="${W}" stroke="none"/><text x="196" y="86" font-size="22" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">R</text>`,
+      TallyPrime: `<rect x="62" y="18" width="70" height="86" rx="7" fill="${W}"/><path d="M74 34h46M74 46h46M74 58h30M74 70h46M74 82h22" stroke="${P}" stroke-width="2.5"/><path d="M108 88l5 5 9-10" stroke="#2c9a8c"/>
+        <circle cx="164" cy="62" r="26" fill="${Y}" stroke="none"/><text x="164" y="73" font-size="30" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">₹</text>`,
+      TWC: (()=>{let k="";[[0,10],[6,9],[12,8]].forEach(([ox,n],r)=>{for(let i=0;i<n;i++){const x=46+ox+i*14,y=62+r*13,hl=r===1&&(i===3||i===6);k+=`<rect x="${x}" y="${y}" width="11" height="10" rx="2" fill="${hl?Y:"rgba(255,255,255,.85)"}" stroke="none"/>`;}});
+        return `<rect x="38" y="54" width="156" height="56" rx="8" fill="rgba(0,0,0,.25)"/>${k}<rect x="86" y="101" width="64" height="7" rx="2" fill="rgba(255,255,255,.85)" stroke="none"/>
+        <rect x="56" y="12" width="88" height="36" rx="5" fill="${W}"/><path d="M66 23h48M66 31h64M66 39h36" stroke="${P}" stroke-width="2.5"/><path d="M106 39h3" stroke="${Y}" stroke-width="3"/>
+        <rect x="150" y="17" width="44" height="26" rx="13" fill="${Y}" stroke="none"/><text x="172" y="35" font-size="12" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">WPM</text>
+        <path d="M199 52l5-5M44 30l-5-5M43 42h-7" stroke="${Y}" stroke-width="2.5"/>`})(),
+      SEC: `<g transform="translate(-10 0)"><path d="M44 24h84a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H74l-16 14V72H44a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z" fill="${W}"/><text x="86" y="56" font-size="20" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">Hello!</text>
+        <path d="M206 50h-58a9 9 0 0 0-9 9v22a9 9 0 0 0 9 9h40l14 12V90h4a9 9 0 0 0 9-9V59a9 9 0 0 0-9-9z" fill="${Y}" stroke="none"/><text x="177" y="77" font-size="17" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">A B C</text>
+        <path d="M152 18a10 10 0 0 1 0 14M160 12a19 19 0 0 1 0 26M168 6a28 28 0 0 1 0 38" stroke="${Y}" stroke-width="2.5"/><rect x="138" y="14" width="8" height="22" rx="4" fill="${W}" stroke="none"/>
+        <path d="M28 98l5-5M40 104h8M210 22l5-5" stroke="${Y}" stroke-width="2.5" opacity=".8"/></g>`
+    };
+    function courseArt(code){
+      const [a,b] = artColors[code] || ["#26087c","#4b1b91"];
+      return `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${code} course illustration">
+        <defs><linearGradient id="g-${code}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+        <rect width="240" height="120" fill="url(#g-${code})"/><circle cx="214" cy="-6" r="46" fill="rgba(255,255,255,.07)"/><circle cx="14" cy="122" r="40" fill="rgba(255,229,0,.08)"/>
+        <g fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${artDraw[code]||""}</g></svg>`;
+    }
+
+    const grid = document.getElementById("courseGrid");
+    const select = document.getElementById("courseSelect");
+    const modal = document.getElementById("courseModal");
+    const modalContent = document.getElementById("modalContent");
+
+    const searchInput = document.getElementById("courseSearch");
+    let currentFilter = "all";
+    function getTopics(c){
+      return c.syllabus.flatMap(s => s.startsWith("Electives:")
+        ? s.replace("Electives:","").split(/,| and /).map(x=>x.trim()).filter(Boolean).map(name=>({name,elective:true}))
+        : [{name:s,elective:false}]);
+    }
+    const esc = t => t.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+    let searchWords = [];
+    // a topic matches when every search word is in its name or its description
+    const topicHit = t => searchWords.length && searchWords.every(w => (t.name+" "+(topicInfo[t.name]||"")).toLowerCase().includes(w));
+    const courseCard = (c,i,hits=[]) => `
+        <article class="course-card" style="--c1:${(artColors[c.code]||[])[0]||"#26087c"};--c2:${(artColors[c.code]||[])[1]||"#4b1b91"};--i:${i}">
+          <div class="course-img">${courseArt(c.code)}</div>
+          <div class="course-top"><span class="course-code">${c.code}</span><span class="duration">${c.hours} hrs</span></div>
+          <h3>${c.name}</h3>
+          ${hits.length ? `<div class="hit-list"><span>Topics:</span>${hits.slice(0,3).map(t=>`<i>${t.name}</i>`).join("")}${hits.length>3?`<i>+${hits.length-3}</i>`:""}</div>` : `<p>${c.description}</p>`}
+          <div class="card-actions"><button class="text-btn" type="button" data-details="${c.code}"><span class="hide-sm">View </span>Syllabus<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="mini-btn" type="button" data-enquire="${c.code}">Enquire<span class="hide-sm"> Now</span></button></div>
+        </article>`;
+    function renderCourses(filter=currentFilter){
+      currentFilter = filter;
+      const q = (getComputedStyle(searchInput.parentElement).display!=="none" ? searchInput.value : "").trim().toLowerCase();
+      searchWords = q.split(/\s+/).filter(Boolean);
+      const results = courses.map(c => {
+        const topics = getTopics(c);
+        const hay = [c.code,c.name,c.description,...topics.map(t=>t.name+" "+(topicInfo[t.name]||""))].join(" ").toLowerCase();
+        return {c, ok: searchWords.every(w=>hay.includes(w)), hits: topics.filter(topicHit)};
+      }).filter(r => (filter==="all" || r.c.category===filter) && r.ok)
+        .sort((a,b) => b.hits.length - a.hits.length);
+      if(!results.length){ grid.innerHTML = `<p class="no-results">No courses or topics match “${esc(q)}”.<br>Try words like Python, Excel, GST or Security.</p>`; return; }
+      const count = q ? `<p class="search-count"><b>${results.length}</b> course${results.length>1?"s":""} found for “${esc(q)}”</p>` : "";
+      grid.innerHTML = count + results.map(({c,hits},i) => courseCard(c,i,hits)).join("");
+    }
+    allCourses.forEach(c => {
+      const option = document.createElement("option");
+      option.value = c.code; option.textContent = `${c.code} – ${c.name}`;
+      select.appendChild(option);
+    });
+    renderCourses();
+
+    const skillsGrid = document.getElementById("skillsGrid");
+    skillsGrid.innerHTML = skillCourses.map((c,i) => courseCard(c,i)).join("");
+    skillsGrid.addEventListener("click", e => {
+      const detail = e.target.closest("[data-details]"), enquire = e.target.closest("[data-enquire]");
+      if(detail) showCourse(detail.dataset.details);
+      if(enquire) openEnquiry(enquire.dataset.enquire);
+    });
+    searchInput.addEventListener("input", () => {
+      // while searching, look through every category
+      if(searchInput.value.trim() && currentFilter!=="all"){
+        document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active", x.dataset.filter==="all"));
+        currentFilter = "all";
+      }
+      renderCourses();
+    });
+
+    document.getElementById("filters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-filter]"); if(!btn) return;
+      document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+      btn.classList.add("active"); renderCourses(btn.dataset.filter);
+    });
+    grid.addEventListener("click", e => {
+      const detail = e.target.closest("[data-details]");
+      const enquire = e.target.closest("[data-enquire]");
+      if(detail) showCourse(detail.dataset.details);
+      if(enquire) openEnquiry(enquire.dataset.enquire);
+    });
+    function showCourse(code){
+      const c = allCourses.find(x=>x.code===code); if(!c) return;
+      const topics = getTopics(c);
+      const catLabel = document.querySelector(`.filter[data-filter="${c.category}"]`)?.textContent || (c.category==="communication" ? "Communication & Typing Skills" : "");
+      modalContent.innerHTML = `
+        <div class="sy-head">
+          <span class="sy-code">${c.code}</span>
+          <h2 id="modalTitle">${c.name}</h2>
+          <p>${c.description}</p>
+          <div class="sy-meta"><span>⏱ ${c.hours} hours</span><span>📘 ${topics.length} topics</span>${catLabel?`<span>${catLabel}</span>`:""}</div>
+        </div>
+        <div class="sy-body">
+          <div class="sy-title"><h4>Course syllabus</h4><small>What you will learn</small></div>
+          <ol class="sy-list">${topics.map((t,i)=>`
+            <li class="sy-item${topicHit(t)?" hit":""}"><span class="sy-num">${String(i+1).padStart(2,"0")}</span>
+              <div><b>${t.name}${t.elective?'<span class="sy-tag">ELECTIVE</span>':""}</b><p>${topicInfo[t.name]||"Core concepts and hands-on practice in this topic."}</p></div>
+            </li>`).join("")}
+          </ol>
+        </div>
+        <div class="sy-foot"><button class="btn btn-primary" id="modalEnquire" type="button">Enquire for this course →</button></div>`;
+      modalContent.parentElement.scrollTop = 0;
+      const firstHit = modalContent.querySelector(".sy-item.hit");
+      if(firstHit) setTimeout(()=>firstHit.scrollIntoView({block:"center",behavior:"smooth"}),250);
+      modal.classList.add("show");
+      document.getElementById("modalEnquire").addEventListener("click",()=>{closeModal();openEnquiry(c.code);});
+    }
+    function closeModal(){modal.classList.remove("show");}
+    document.getElementById("modalClose").addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeEnquiry();}});
+
+    /* enquiry popup */
+    const enqModal=document.getElementById("enqModal"), enqForm=document.getElementById("enqPopupForm"), eqCourse=document.getElementById("eqCourse");
+    allCourses.forEach(c=>eqCourse.add(new Option(`${c.code} – ${c.name}`, c.code)));
+    function setEnquiryCourse(code){
+      const c=allCourses.find(x=>x.code===code);
+      const [a,b]=(c&&artColors[c.code])||["#26087c","#4b1b91"];
+      enqModal.querySelector(".eq-head").style.cssText=`--c1:${a};--c2:${b}`;
+      document.getElementById("eqArt").innerHTML=c?courseArt(c.code):"";
+      document.getElementById("eqArt").style.display=c?"":"none";
+      document.getElementById("eqTitle").textContent=c?c.name:"Enquire about a course";
+      document.getElementById("eqSub").textContent=c?`${c.code} · ${c.hours} hours`:"Choose a course below";
+      document.getElementById("eqLockedText").textContent=c?`${c.code} – ${c.name}`:"";
+    }
+    function openEnquiry(code=""){
+      eqCourse.value=code; setEnquiryCourse(code);
+      enqForm.classList.toggle("has-course",!!code); // lock the course only when opened from a course
+      enqForm.querySelectorAll(".field.bad").forEach(f=>f.classList.remove("bad"));
+      enqModal.classList.add("show"); enqModal.scrollTop=0;
+      document.body.style.overflow="hidden";
+      setTimeout(()=>document.getElementById("eqName").focus({preventScroll:true}),300);
+    }
+    function closeEnquiry(){ if(!enqModal.classList.contains("show")) return; enqModal.classList.remove("show"); document.body.style.overflow=""; }
+    document.getElementById("enqClose").addEventListener("click",closeEnquiry);
+    enqModal.addEventListener("click",e=>{if(e.target===enqModal)closeEnquiry();});
+    eqCourse.addEventListener("change",()=>setEnquiryCourse(eqCourse.value));
+    enqForm.addEventListener("input",e=>e.target.closest(".field")?.classList.remove("bad"));
+    function sendWhatsApp(data){
+      const c=allCourses.find(x=>x.code===data.get("course"));
+      const message=[
+        "Hello CSC Computer Software College, I would like to enquire about admission.",
+        `Student Name: ${data.get("name")}`,
+        `Mobile: ${data.get("phone")}`,
+        `Email: ${data.get("email") || "Not provided"}`,
+        `Interested Course: ${c ? c.code+" – "+c.name : data.get("course")}`,
+        `Message: ${data.get("message") || "No additional message"}`
+      ].join("\n");
+      window.open("https://wa.me/919363110033?text="+encodeURIComponent(message),"_blank","noopener");
+    }
+    function showToast(text){const t=document.getElementById("toast");t.textContent=text;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
+    enqForm.addEventListener("submit",e=>{
+      e.preventDefault();
+      const bad=[...enqForm.querySelectorAll("input,select")].filter(el=>!el.checkValidity());
+      bad.forEach(el=>el.closest(".field").classList.add("bad"));
+      if(bad.length){ bad[0].focus(); bad[0].reportValidity(); return; }
+      sendWhatsApp(new FormData(enqForm));
+      closeEnquiry(); enqForm.reset(); showToast("Opening WhatsApp with your enquiry…");
+    });
+
+    document.getElementById("enquiryForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const form=e.currentTarget;
+      if(!form.reportValidity()) return;
+      sendWhatsApp(new FormData(form));
+    });
+
+    /* ---------- Achievers: completed students ---------- */
+    // Course for each photo: change the code to the course the student actually completed
+    const achievers = [
+      {img:"student-01", code:"HDCA", award:true,  text:"Completed the 450-hour Honours Diploma and was honoured with a merit award for consistent performance in office applications, web design and digital tools."},
+      {img:"student-02", code:"ADAD", award:false, text:"Completed the AI & Data Science programme with hands-on work in Python, Pandas, data visualisation and machine-learning libraries."},
+      {img:"student-03", code:"DFPD", award:false, text:"Built complete web applications with HTML, CSS, JavaScript, React and Django to finish the Full Stack Python Developer course."},
+      {img:"student-04", code:"TWC",  award:true,  text:"Our typewriting achievers built strong speed and accuracy in English and Tamil typing and were honoured with a merit award."},
+      {img:"student-05", code:"TallyPrime", award:false, text:"Mastered computerised accounting with TallyPrime, covering vouchers, GST, payroll and reports, and is ready for office and accounts jobs."},
+      {img:"student-06", code:"ADDA", award:false, text:"Learned to turn data into insight with Advanced Excel, SQL, Power BI and Python to complete the Data Analytics programme."},
+      {img:"student-07", code:"SEC",  award:false, text:"Gained the confidence to speak English fluently in everyday conversations, presentations and job interviews."},
+      {img:"student-08", code:"ADCA", award:false, text:"Built strong programming foundations in C, C++, Java and Python in the Advanced Diploma in Computer Application."},
+      {img:"student-09", code:"DCA",  award:true,  text:"Completed the Diploma in Computer Application with MS Office, TallyPrime and AI-tool skills, and earned a merit award."},
+      {img:"student-10", code:"TWC",  award:false, text:"Completed the typewriting course with strong typing speed and accuracy, ready for office and data entry work."},
+      {img:"student-11", code:"SEC",  award:false, text:"Built the confidence to speak English clearly, with grammar, pronunciation and interview practice."},
+      {img:"student-12", code:"HDFD", award:false, text:"Completed the 450-hour Honours Diploma in Full Stack Development, building projects with Java, Python, React, MySQL and MongoDB."},
+      {img:"student-13", code:"DCE",  award:false, text:"Studied cybersecurity fundamentals, network and web application security, and ethical hacking workflows to complete the course."},
+      {img:"student-14", code:"TWC",  award:false, text:"Earned the typewriting certificate after steady speed-building practice and regular mock tests at CSC."},
+      {img:"student-15", code:"DBDA", award:false, text:"Worked with Python, Pandas, Plotly, Hadoop and Spark to analyse and visualise large datasets."}
+    ];
+    const ACH_SHOW = 4;
+    const achGrid = document.getElementById("achGrid"), achToggle = document.getElementById("achToggle");
+    const achSize = i => (i===achievers.length-1 && i%2===0) ? "full" : ([0,3].includes(i%4) ? "big" : "small");
+    const achInfo = a => { const c = allCourses.find(x=>x.code===a.code) || {name:a.code,hours:""}; return {...a, name:c.name, hours:c.hours}; };
+    achGrid.innerHTML = achievers.map((raw,i) => {
+      const a = achInfo(raw), size = achSize(i), hide = i>=ACH_SHOW ? " hidden" : "";
+      const type = `<span class="ach-type${a.award?" award":""}">${a.award?"🏆 Merit Award":"🎓 Certified"}</span>`;
+      const photo = `<button class="ach-photo" type="button" data-open="${i}" aria-label="View photo: ${a.name}">
+            <img src="images/students/${a.img}.webp" alt="CSC student receiving ${a.award?"a merit award":"the course certificate"} for ${a.name}" loading="lazy" width="900" height="1200">${type}<span class="ach-zoom" aria-hidden="true">⤢</span>`;
+      const cap = `<span class="ach-cap"><span>${a.code}</span><b>${a.name}</b><small>✓ Course completed</small></span>`;
+      if(size==="small") return `
+        <article class="ach-card ach-small" style="--d:${i%4}"${hide}><div class="ach-in">${photo}${cap}</button></div></article>`;
+      return `
+        <article class="ach-card ach-big${size==="full"?" ach-full":""}" style="--d:${i%4}"${hide}><div class="ach-in">${photo}${cap}</button>
+          <div class="ach-info">
+            <span class="ach-code">${a.code}${a.hours?` · ${a.hours} hrs`:""}</span>
+            <h3>${a.name}</h3>
+            <p>${a.text}</p>
+            <div class="ach-foot"><span class="ach-done"><i>✓</i>Course completed</span><button class="text-btn" type="button" data-course="${a.code}">View course<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </div></div>
+        </article>`;
+    }).join("");
+    const achExtra = [...achGrid.children].slice(ACH_SHOW);
+    document.getElementById("achCount").textContent = achievers.length;
+    if(!achExtra.length) achToggle.parentElement.remove();
+    achToggle.addEventListener("click", () => {
+      const open = achToggle.getAttribute("aria-expanded")!=="true";
+      achExtra.forEach(el => { el.hidden = !open; el.classList.toggle("reveal", open); });
+      achToggle.setAttribute("aria-expanded", String(open));
+      achToggle.querySelector("span").textContent = open ? "Show less" : "View all achievers";
+      if(!open) document.getElementById("achievers").scrollIntoView({behavior:"smooth"});
+    });
+    achGrid.addEventListener("click", e => {
+      const c = e.target.closest("[data-course]"); if(c){ showCourse(c.dataset.course); return; }
+      const o = e.target.closest("[data-open]"); if(o) openLb(+o.dataset.open);
+    });
+    // photo viewer
+    const lb = document.getElementById("achLb"); let lbIndex = 0, lbX = null;
+    function lbShow(i){
+      lbIndex = (i + achievers.length) % achievers.length;
+      const a = achInfo(achievers[lbIndex]);
+      const img = document.getElementById("lbImg");
+      img.src = `images/students/${a.img}.webp`; img.alt = `CSC student – ${a.name}`;
+      document.getElementById("lbCode").textContent = `${a.award?"🏆 Merit Award":"🎓 Certified"} · ${a.code}`;
+      document.getElementById("lbTitle").textContent = a.name;
+      document.getElementById("lbText").textContent = a.text;
+      document.getElementById("lbNum").textContent = `${lbIndex+1} / ${achievers.length}`;
+    }
+    function openLb(i){ lbShow(i); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus({preventScroll:true}); }
+    function closeLb(){ if(lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; }
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    document.getElementById("lbPrev").addEventListener("click", () => lbShow(lbIndex-1));
+    document.getElementById("lbNext").addEventListener("click", () => lbShow(lbIndex+1));
+    lb.addEventListener("click", e => { if(e.target===lb) closeLb(); });
+    document.addEventListener("keydown", e => { if(lb.hidden) return; if(e.key==="Escape") closeLb(); if(e.key==="ArrowLeft") lbShow(lbIndex-1); if(e.key==="ArrowRight") lbShow(lbIndex+1); });
+    lb.addEventListener("touchstart", e => { lbX = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener("touchend", e => { if(lbX===null) return; const dx = e.changedTouches[0].clientX - lbX; if(Math.abs(dx)>50) lbShow(lbIndex + (dx<0?1:-1)); lbX = null; });
+
+    /* menu (desktop dropdown / mobile drawer) */
+    const menuBtn=document.getElementById("menuBtn"), navLinks=document.getElementById("navLinks"), overlay=document.getElementById("navOverlay");
+    function setMenu(open){navLinks.classList.toggle("open",open);overlay.classList.toggle("show",open);menuBtn.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":"";}
+    menuBtn.addEventListener("click",()=>setMenu(!navLinks.classList.contains("open")));
+    overlay.addEventListener("click",()=>setMenu(false));
+    document.getElementById("drawerClose").addEventListener("click",()=>setMenu(false));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false);});
+
+    /* mobile: one section per screen */
+    const mq=matchMedia("(max-width:700px)");
+    const pages=[...document.querySelectorAll("main>section[id]")].map(x=>x.id);
+    function showPage(id){
+      if(!pages.includes(id)) id="home";
+      if(mq.matches && id==="home") id="courses";
+      document.body.dataset.page=id;
+      document.querySelectorAll("main>section[id]").forEach(x=>x.classList.toggle("m-active",x.id===id));
+      const navId = (mq.matches && id==="courses") ? "home" : id;
+      navLinks.querySelectorAll("a[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===navId));
+    }
+    function goTo(id){
+      setMenu(false);
+      if(mq.matches){
+        showPage(id);
+        if(id==="home") id="courses";
+        if(location.hash!=="#"+id) history.pushState(null,"","#"+id);
+        window.scrollTo(0,0);
+      }else{
+        const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth"});
+      }
+    }
+    function applyMode(){
+      document.body.classList.toggle("m-pages",mq.matches);
+      showPage(location.hash.slice(1)||"home");
+    }
+    (mq.addEventListener?mq.addEventListener("change",applyMode):mq.addListener(applyMode));
+    applyMode();
+    document.addEventListener("click",e=>{
+      const a=e.target.closest('a[href^="#"]'); if(!a) return;
+      const id=a.getAttribute("href").slice(1);
+      if(!id) return;
+      if(id==="admission" && mq.matches){ e.preventDefault(); setMenu(false); openEnquiry(); return; }
+      if(pages.includes(id)){ if(mq.matches){e.preventDefault();goTo(id);} else setMenu(false); }
+    });
+    window.addEventListener("popstate",()=>{if(mq.matches){showPage(location.hash.slice(1)||"home");window.scrollTo(0,0);}});
+
+    /* splash (mobile only, 2.5s) */
+    const splash=document.getElementById("splash");
+    document.querySelectorAll(".yr").forEach(x=>x.textContent=new Date().getFullYear());
+    if(mq.matches){document.body.classList.add("splashing");setTimeout(()=>{document.body.classList.remove("splashing");splash.remove();},2950);}
+    else splash.remove();
+    document.getElementById("year").textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
