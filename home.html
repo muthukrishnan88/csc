@@ -111,8 +111,9 @@
       .courses .container{width:min(1400px,calc(100% - 56px))}
       .course-grid{grid-template-columns:repeat(3,1fr);gap:34px 32px}
       #skillsGrid{grid-template-columns:repeat(2,calc((100% - 64px) / 3));justify-content:center} /* two cards, same width as the 3-column cards, centred */
-      .course-grid .course-card{display:grid;grid-template-columns:148px 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"img top" "img title" "img desc" "img act";column-gap:16px;padding:16px 16px 14px 0;min-height:0}
+      .course-grid .course-card{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"img top" "img title" "img desc" "img act";column-gap:15px;padding:16px 16px 14px 0;min-height:0}
       .course-grid .course-img{grid-area:img;align-self:stretch;margin:-16px 0 -14px;height:auto;min-height:176px;display:flex;align-items:center;background:linear-gradient(160deg,var(--c1),var(--c2));border-radius:20px 0 0 20px}
+      .course-grid .course-img img{position:absolute;inset:0}
       .course-grid .course-img svg{height:auto;aspect-ratio:1.55}
       .course-grid .course-img svg>rect{fill:transparent}.course-grid .course-img svg>circle{display:none}
       .course-grid .course-top{grid-area:top;justify-content:space-between;gap:8px}
@@ -137,7 +138,10 @@
     .course-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -10px color-mix(in srgb,var(--c2) 65%,transparent),0 0 0 4px color-mix(in srgb,var(--c1) 12%,transparent)}
     .course-img{margin:-24px -24px 20px;height:160px;border-radius:20px 20px 0 0;overflow:hidden;background:var(--purple)}
     .course-img svg{display:block;width:100%;height:100%;transition:transform .4s}
-    .course-card:hover .course-img svg{transform:scale(1.05)}
+    .course-img.has-photo{position:relative}
+    .course-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .course-img.has-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 22%,transparent),transparent 55%,color-mix(in srgb,var(--c2) 30%,transparent))}
+    .course-card:hover .course-img svg,.course-card:hover .course-img img{transform:scale(1.05)}
     .course-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
     .course-code{background:#f2eafa;color:var(--purple);font-size:13px;font-weight:950;padding:9px 12px;border-radius:11px}
     .duration{font-size:11px;color:var(--pink);font-weight:850}
@@ -260,7 +264,7 @@
     .eq-close:hover{background:rgba(255,255,255,.3)}
     .eq-head{display:flex;align-items:center;gap:14px;padding:18px 54px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--c1,#26087c),var(--c2,#4b1b91));border-radius:22px 22px 0 0}
     .eq-art{flex-shrink:0;width:74px;height:56px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-    .eq-art svg{display:block;width:100%;height:100%}
+    .eq-art svg,.eq-art img{display:block;width:100%;height:100%;object-fit:cover}
     .eq-kicker{display:inline-block;background:var(--yellow);color:var(--purple);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px}
     .eq-head h3{margin:6px 0 2px;font-size:17px;line-height:1.3;color:#fff}
     .eq-head small{font-size:12px;color:rgba(255,255,255,.8)}
@@ -370,13 +374,13 @@
       .filter{flex-shrink:0}
       .course-grid{grid-template-columns:1fr 1fr!important;gap:10px}
       .course-card{min-height:0!important;padding:11px 10px;border-radius:16px}
-      .course-img{margin:-11px -10px 9px;height:66px;border-radius:14px 14px 0 0}
+      .course-img{margin:-11px -10px 4px;height:76px;border-radius:14px 14px 0 0}
       .courses::before{width:260px;height:260px}.courses::after{width:240px;height:240px}.courses .container::before{width:200px;height:200px}
       .course-top{flex-direction:row;align-items:center;justify-content:space-between;gap:4px}
       .course-code{font-size:10px;padding:4px 7px;border-radius:7px}
       .duration{font-size:10.5px}
-      .course-card h3{font-size:13px;margin:7px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-      .course-card p{font-size:11px;line-height:1.45;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .course-card h3{font-size:13px;margin:5px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .course-card p{font-size:11px;line-height:1.4;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .card-actions{flex-direction:row;justify-content:space-between;align-items:center;gap:4px;padding-top:0;border-top:0}
       .text-btn{padding:4px 0;font-size:11px;text-align:left}
       .mini-btn{padding:7px 10px;font-size:10.5px}
@@ -457,12 +461,12 @@
     .ach-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:340px;gap:22px}
     .ach-card{--ach-ang:0deg;position:relative;border-radius:22px;padding:2.5px;background:conic-gradient(from var(--ach-ang),#26087c,#a94e7d,#ffe500,#2c9a8c,#5b2bc4,#26087c);
       box-shadow:0 14px 32px -14px rgba(38,8,124,.45);animation:achSpin 5s linear infinite;transition:transform .3s,box-shadow .3s}
-    .ach-card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -14px rgba(38,8,124,.55),0 0 0 4px rgba(169,78,125,.12)}
+    @media(hover:hover){.ach-card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -14px rgba(38,8,124,.55),0 0 0 4px rgba(169,78,125,.12)}}
     .ach-card[hidden]{display:none}
     .ach-card.reveal{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both,achSpin 5s linear infinite;animation-delay:calc(var(--d,0) * 80ms),0s}
     .ach-in{position:relative;height:100%;border-radius:19.5px;overflow:hidden;background:#fff}
     .ach-in::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
-    .ach-card:hover .ach-in::after{transform:translateX(120%)}
+    @media(hover:hover){.ach-card:hover .ach-in::after{transform:translateX(120%)}}
     .ach-photo{position:relative;display:block;width:100%;height:100%;padding:0;border:0;margin:0;cursor:zoom-in;background:#e9e1f0;overflow:hidden}
     .ach-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
     .ach-type{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;background:#fff;color:var(--purple);box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -506,6 +510,8 @@
       .ach-zoom{top:8px;right:8px;width:26px;height:26px;font-size:11px}
       .ach-cap{padding:42px 10px 10px}.ach-cap b{font-size:12.5px}.ach-cap small{font-size:10.5px}.ach-cap span{font-size:9px}
       .ach-more-wrap{margin-top:24px}
+      .ach-card{animation:none}.ach-card.reveal{animation:cardIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 60ms)}
+      .ach-in::after{display:none}
     }
     @media(max-width:360px){.ach-card,.ach-big,.ach-full{height:220px}}
     @media (prefers-reduced-motion:reduce){.ach-card,.ach-card.reveal{animation:none}}
@@ -519,32 +525,34 @@
     .lb-fig figcaption small{font-size:13px;line-height:1.6;color:var(--muted)}
     .lb-fig figcaption em{position:absolute;top:16px;right:20px;font-style:normal;font-size:12px;font-weight:850;color:var(--pink)}
     .lb-nav,.lb-close{flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
-    .lb-nav{width:50px;height:50px;font-size:30px;line-height:1}.lb-nav:hover,.lb-close:hover{background:var(--yellow);color:#25124d}
+    .lb-nav{position:relative;z-index:2;width:50px;height:50px;font-size:30px;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.lb-close{z-index:3;touch-action:manipulation}.lb{touch-action:pan-y}.lb-nav:hover,.lb-close:hover{background:var(--yellow);color:#25124d}
     .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;font-size:28px}
     @media(max-width:600px){
       .lb{padding:56px 10px 70px;gap:0}
       .lb-nav{position:absolute;bottom:14px;width:46px;height:46px}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}
       .lb-close{top:10px;right:10px}
-      .lb-fig img{max-height:58vh}
+      .lb-fig{width:100%}
+      .lb-fig img{height:56vh;max-height:none}
+      .lb-fig figcaption small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     }
   </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="10" r="2.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol></defs></svg>
   <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash-center"><img src="images/csc-logo.png" alt="CSC Computer Software College" width="220" height="124"><div class="splash-bar"><i></i></div></div>
+    <div class="splash-center"><img src="images/csc-logo.webp" alt="CSC Computer Software College" width="220" height="124" fetchpriority="high"><div class="splash-bar"><i></i></div></div>
     <div class="splash-foot">© <span class="yr"></span> CSC Computer Software College. All rights reserved.</div>
   </div>
   <header>
     <div class="nav-overlay" id="navOverlay"></div>
     <div class="container nav">
       <a class="brand" href="#home" aria-label="CSC home">
-        <img src="images/csc-logo.png" alt="CSC Computer Software College logo" width="200" height="112" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/csc-logo.webp" alt="CSC Computer Software College logo" width="200" height="112" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <span class="brand-fallback">CSC</span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" id="navLinks">
-        <div class="drawer-head"><img src="images/csc-logo.png" alt="CSC" width="110" height="62"><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
+        <div class="drawer-head"><img src="images/csc-logo.webp" alt="CSC" width="110" height="62"><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
         <span class="drawer-label">Menu</span>
         <a href="#home" data-page="home"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Home</span></a><a href="#about" data-page="about"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>About</span></a><a href="#courses" data-page="courses"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg></span><span>Courses</span></a><a href="#why" data-page="why"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span>Why CSC</span></a><a href="#achievers" data-page="achievers"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span>Achievers</span></a><a href="#contact" data-page="contact"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Contact</span></a>
         <a class="btn btn-primary" href="#admission" data-page="admission">Apply Now<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -568,7 +576,7 @@
             <div class="hb hb-main">
               <span class="hb-live"><i></i>Our Proud Achievers</span>
               <div class="hb-photo">
-                <img src="images/csc-achievers.jpg" alt="CSC students receiving awards at the SAT Kalvi Thiruvizha ceremony" width="1200" height="831">
+                <img src="images/csc-achievers-1200.webp" srcset="images/csc-achievers-640.webp 640w, images/csc-achievers-1200.webp 1200w" sizes="(max-width:700px) 100vw, 560px" alt="CSC students receiving awards at the SAT Kalvi Thiruvizha ceremony" width="1200" height="831" decoding="async">
                 <div class="hb-photo-text">
                   <span class="hbp-kicker">Trusted by learners</span>
                   <strong>1000<em>+</em></strong>
@@ -748,7 +756,7 @@
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div><a class="footer-logo" href="#home" aria-label="CSC home"><img src="images/csc-logo.png" alt="CSC Computer Software College logo" loading="lazy" width="170" height="96"></a><h3>CSC Computer Software College</h3><p>Learn computer applications, programming and emerging technology skills. Explore our courses and contact us for admission information.</p></div>
+        <div><a class="footer-logo" href="#home" aria-label="CSC home"><img src="images/csc-logo.webp" alt="CSC Computer Software College logo" loading="lazy" width="170" height="96"></a><h3>CSC Computer Software College</h3><p>Learn computer applications, programming and emerging technology skills. Explore our courses and contact us for admission information.</p></div>
         <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About CSC</a><a href="#courses">Our Courses</a><a href="#admission">Admission Enquiry</a></div>
         <div><h4>Contact</h4><a class="f-ico" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>93631 10033</a><a class="f-ico" href="https://wa.me/919363110033" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a href="#contact">Contact Section</a></div>
       </div>
@@ -933,6 +941,11 @@
         <path d="M152 18a10 10 0 0 1 0 14M160 12a19 19 0 0 1 0 26M168 6a28 28 0 0 1 0 38" stroke="${Y}" stroke-width="2.5"/><rect x="138" y="14" width="8" height="22" rx="4" fill="${W}" stroke="none"/>
         <path d="M28 98l5-5M40 104h8M210 22l5-5" stroke="${Y}" stroke-width="2.5" opacity=".8"/></g>`
     };
+    // Real course photos (CC0 / public domain, see images/courses/CREDITS.txt); illustration is the fallback
+    const coursePhotos = new Set(["HDCA","HDFD","DCA","ADCA","ADAD","DCC","DBDA","DCE","DFPD","ADDA","ADR","TallyPrime","TWC","SEC"]);
+    const coursePhoto = c => coursePhotos.has(c.code)
+      ? `<img src="images/courses/${c.code}.webp" alt="${c.name}" width="720" height="480" loading="lazy" decoding="async">`
+      : courseArt(c.code);
     function courseArt(code){
       const [a,b] = artColors[code] || ["#26087c","#4b1b91"];
       return `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${code} course illustration">
@@ -959,7 +972,7 @@
     const topicHit = t => searchWords.length && searchWords.every(w => (t.name+" "+(topicInfo[t.name]||"")).toLowerCase().includes(w));
     const courseCard = (c,i,hits=[]) => `
         <article class="course-card" style="--c1:${(artColors[c.code]||[])[0]||"#26087c"};--c2:${(artColors[c.code]||[])[1]||"#4b1b91"};--i:${i}">
-          <div class="course-img">${courseArt(c.code)}</div>
+          <div class="course-img${coursePhotos.has(c.code)?" has-photo":""}">${coursePhoto(c)}</div>
           <div class="course-top"><span class="course-code">${c.code}</span><span class="duration">${c.hours} hrs</span></div>
           <h3>${c.name}</h3>
           ${hits.length ? `<div class="hit-list"><span>Topics:</span>${hits.slice(0,3).map(t=>`<i>${t.name}</i>`).join("")}${hits.length>3?`<i>+${hits.length-3}</i>`:""}</div>` : `<p>${c.description}</p>`}
@@ -1051,7 +1064,7 @@
       const c=allCourses.find(x=>x.code===code);
       const [a,b]=(c&&artColors[c.code])||["#26087c","#4b1b91"];
       enqModal.querySelector(".eq-head").style.cssText=`--c1:${a};--c2:${b}`;
-      document.getElementById("eqArt").innerHTML=c?courseArt(c.code):"";
+      document.getElementById("eqArt").innerHTML=c?coursePhoto(c):"";
       document.getElementById("eqArt").style.display=c?"":"none";
       document.getElementById("eqTitle").textContent=c?c.name:"Enquire about a course";
       document.getElementById("eqSub").textContent=c?`${c.code} · ${c.hours} hours`:"Choose a course below";
@@ -1126,7 +1139,7 @@
       const a = achInfo(raw), size = achSize(i), hide = i>=ACH_SHOW ? " hidden" : "";
       const type = `<span class="ach-type${a.award?" award":""}">${a.award?"🏆 Merit Award":"🎓 Certified"}</span>`;
       const photo = `<button class="ach-photo" type="button" data-open="${i}" aria-label="View photo: ${a.name}">
-            <img src="images/students/${a.img}.webp" alt="CSC student receiving ${a.award?"a merit award":"the course certificate"} for ${a.name}" loading="lazy" width="900" height="1200">${type}<span class="ach-zoom" aria-hidden="true">⤢</span>`;
+            <img src="images/students/thumb/${a.img}.webp" srcset="images/students/thumb/${a.img}.webp 480w, images/students/${a.img}.webp 900w" sizes="(max-width:600px) 50vw, 340px" alt="CSC student receiving ${a.award?"a merit award":"the course certificate"} for ${a.name}" loading="lazy" decoding="async" width="900" height="1200">${type}<span class="ach-zoom" aria-hidden="true">⤢</span>`;
       const cap = `<span class="ach-cap"><span>${a.code}</span><b>${a.name}</b><small>✓ Course completed</small></span>`;
       if(size==="small") return `
         <article class="ach-card ach-small" style="--d:${i%4}"${hide}><div class="ach-in">${photo}${cap}</button></div></article>`;
@@ -1148,7 +1161,13 @@
       achExtra.forEach(el => { el.hidden = !open; el.classList.toggle("reveal", open); });
       achToggle.setAttribute("aria-expanded", String(open));
       achToggle.querySelector("span").textContent = open ? "Show less" : "View all achievers";
-      if(!open) document.getElementById("achievers").scrollIntoView({behavior:"smooth"});
+      if(!open){
+        // after collapsing, bring the user back to the top of the achievers list
+        const head = document.querySelector("#achievers .section-head") || achGrid;
+        const hdr = document.querySelector("header");
+        const off = (hdr && getComputedStyle(hdr).position!=="static" ? hdr.offsetHeight : 0) + 12;
+        window.scrollTo({top: Math.max(0, head.getBoundingClientRect().top + window.scrollY - off), behavior: "smooth"});
+      }
     });
     achGrid.addEventListener("click", e => {
       const c = e.target.closest("[data-course]"); if(c){ showCourse(c.dataset.course); return; }
@@ -1160,11 +1179,17 @@
       lbIndex = (i + achievers.length) % achievers.length;
       const a = achInfo(achievers[lbIndex]);
       const img = document.getElementById("lbImg");
-      img.src = `images/students/${a.img}.webp`; img.alt = `CSC student – ${a.name}`;
+      // show the small (already cached) photo instantly, then swap in the full-size one when ready
+      const idx = lbIndex, full = new Image();
+      img.src = `images/students/thumb/${a.img}.webp`; img.alt = `CSC student – ${a.name}`;
+      full.onload = () => { if(lbIndex===idx) img.src = full.src; };
+      full.src = `images/students/${a.img}.webp`;
       document.getElementById("lbCode").textContent = `${a.award?"🏆 Merit Award":"🎓 Certified"} · ${a.code}`;
       document.getElementById("lbTitle").textContent = a.name;
       document.getElementById("lbText").textContent = a.text;
       document.getElementById("lbNum").textContent = `${lbIndex+1} / ${achievers.length}`;
+      [1,-1].forEach(d => { const n = achievers[(lbIndex + d + achievers.length) % achievers.length]; new Image().src = `images/students/${n.img}.webp`; });
+      achievers.forEach(n => { new Image().src = `images/students/thumb/${n.img}.webp`; }); // every student photo ready to switch
     }
     function openLb(i){ lbShow(i); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus({preventScroll:true}); }
     function closeLb(){ if(lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; }
