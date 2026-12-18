@@ -108,21 +108,18 @@
     .no-results{grid-column:1/-1;text-align:center;color:#8d8697;font-size:13px;padding:24px 0}
     .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px}
     @media(min-width:901px){
-      .courses .container{width:min(1400px,calc(100% - 56px))}
-      .course-grid{grid-template-columns:repeat(3,1fr);gap:34px 32px}
-      #skillsGrid{grid-template-columns:repeat(2,calc((100% - 64px) / 3));justify-content:center} /* two cards, same width as the 3-column cards, centred */
-      .course-grid .course-card{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"img top" "img title" "img desc" "img act";column-gap:15px;padding:16px 16px 14px 0;min-height:0}
-      .course-grid .course-img{grid-area:img;align-self:stretch;margin:-16px 0 -14px;height:auto;min-height:176px;display:flex;align-items:center;background:linear-gradient(160deg,var(--c1),var(--c2));border-radius:20px 0 0 20px}
-      .course-grid .course-img img{position:absolute;inset:0}
-      .course-grid .course-img svg{height:auto;aspect-ratio:1.55}
-      .course-grid .course-img svg>rect{fill:transparent}.course-grid .course-img svg>circle{display:none}
-      .course-grid .course-top{grid-area:top;justify-content:space-between;gap:8px}
+      .courses .container{width:min(1240px,calc(100% - 56px))}
+      .course-grid{grid-template-columns:repeat(3,1fr);gap:26px 24px}
+      #skillsGrid{grid-template-columns:repeat(2,1fr)}
+      .course-grid .course-card{padding:14px 16px 14px;min-height:0;border-radius:18px}
+      .course-grid .course-img{margin:-14px -16px 12px;border-radius:16px 16px 0 0}
+      .course-grid .course-top{justify-content:space-between;gap:8px}
       .course-grid .course-code{font-size:11px;padding:5px 9px;border-radius:8px}
       .course-grid .duration{font-size:11px}
-      .course-grid .course-card h3{grid-area:title;font-size:15.5px;line-height:1.35;margin:9px 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-      .course-grid .course-card p,.course-grid .hit-list{grid-area:desc;align-self:start;margin:0 0 10px;font-size:12.5px;line-height:1.55}
+      .course-grid .course-card h3{font-size:15.5px;line-height:1.35;margin:9px 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .course-grid .course-card p,.course-grid .hit-list{margin:0 0 10px;font-size:12.5px;line-height:1.55}
       .course-grid .hit-list i{font-size:10.5px;padding:2px 7px}.course-grid .hit-list span{display:none}
-      .course-grid .card-actions{grid-area:act;margin:0;padding-top:10px;gap:8px}
+      .course-grid .card-actions{margin-top:auto;padding-top:10px;gap:8px}
       .course-grid .text-btn{font-size:11.5px;padding:4px 0}
       .course-grid .mini-btn{padding:8px 14px;font-size:11px}
       .course-grid .hide-sm{display:none}
@@ -136,7 +133,7 @@
     .course-card:hover::after{transform:translateX(120%)}
     @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
     .course-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -10px color-mix(in srgb,var(--c2) 65%,transparent),0 0 0 4px color-mix(in srgb,var(--c1) 12%,transparent)}
-    .course-img{margin:-24px -24px 20px;height:160px;border-radius:20px 20px 0 0;overflow:hidden;background:var(--purple)}
+    .course-img{margin:-24px -24px 20px;aspect-ratio:2/1;border-radius:20px 20px 0 0;overflow:hidden;background:#0a1f8f}
     .course-img svg{display:block;width:100%;height:100%;transition:transform .4s}
     .course-img.has-photo{position:relative}
     .course-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -208,6 +205,11 @@
     .branch-card p{flex:1;margin:12px 0 14px;color:var(--muted);font-size:14px;line-height:1.6}
     .branch-call{align-self:flex-start;padding:8px 14px;border-radius:999px;background:#f2eafa;color:var(--purple);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
     .branch-call:hover{background:var(--purple);color:#fff}
+    .branch-link{flex:1;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+    .branch-link:hover h4{text-decoration:underline}
+    .branch-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .branch-call{display:inline-flex;align-items:center;gap:6px}
+    .branch-map{background:var(--yellow);color:var(--ink)}
     @media(max-width:560px){
       .contact-panel{padding:20px 16px}
       .branch-grid{gap:10px}
@@ -374,7 +376,7 @@
       .filter{flex-shrink:0}
       .course-grid{grid-template-columns:1fr 1fr!important;gap:10px}
       .course-card{min-height:0!important;padding:11px 10px;border-radius:16px}
-      .course-img{margin:-11px -10px 4px;height:76px;border-radius:14px 14px 0 0}
+      .course-img{margin:-11px -10px 4px;border-radius:14px 14px 0 0}
       .courses::before{width:260px;height:260px}.courses::after{width:240px;height:240px}.courses .container::before{width:200px;height:200px}
       .course-top{flex-direction:row;align-items:center;justify-content:space-between;gap:4px}
       .course-code{font-size:10px;padding:4px 7px;border-radius:7px}
@@ -392,6 +394,7 @@
     /* Communication & Typing Skills section */
     .skills-block{margin-top:80px}
     .skills-block:before{content:"";display:block;height:2px;max-width:520px;margin:0 auto 54px;background:linear-gradient(90deg,transparent,var(--pink),var(--yellow),var(--purple),transparent);border-radius:2px;opacity:.55}
+    @media(min-width:1200px){.course-grid,#skillsGrid{grid-template-columns:repeat(4,1fr);gap:24px 20px}}
     .skills-head h2 em{font-style:normal;background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
     @media(max-width:700px){.skills-block{margin-top:40px}.skills-block:before{margin-bottom:28px}}
     /* About section */
@@ -569,7 +572,7 @@
           <h1>Build Your Future with <span>Digital Skills.</span></h1>
           <p>Learn computer applications, full stack development, Artificial Intelligence, Data Science, cloud computing, cybersecurity and accounting through career-focused computer training.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#courses">Explore Courses →</a><a class="btn btn-outline" href="#admission">Enquire for Admission</a></div>
-          <div class="hero-note"><span>✦</span><span><b>14 career-oriented courses</b><br>Find a course that matches your learning goals.</span></div>
+          <div class="hero-note"><span>✦</span><span><b>16 career-oriented courses</b><br>Find a course that matches your learning goals.</span></div>
         </div>
         <div class="hero-art">
           <div class="hero-blocks">
@@ -591,7 +594,7 @@
     </section>
 
     <div class="stats"><div class="container stats-grid">
-      <div class="stat"><strong>14</strong><span>Specialized Courses</span></div>
+      <div class="stat"><strong>16</strong><span>Specialized Courses</span></div>
       <div class="stat"><strong>90–450</strong><span>Course Hours</span></div>
       <div class="stat"><strong>Practical</strong><span>Skill-focused Learning</span></div>
     </div></div>
@@ -601,8 +604,8 @@
         <div class="about-grid">
           <div class="about-visual">
             <div class="about-ring" aria-hidden="true"></div>
-            <img class="about-badge" src="images/csc-about-badge.webp" alt="CSC Computer Software College highlights: expert trainers, job-oriented training with placement support, practical training with real-time projects, 40+ workshops, 15+ years of excellence, flexible batches, ISO 9001:2015 certified" loading="lazy" width="760" height="753">
-            <div class="about-float af-1"><b>15+</b><span>Years of<br>Excellence</span></div>
+            <img class="about-badge" src="images/csc-about-badge.webp" alt="CSC Computer Software College highlights: expert trainers, job-oriented training with placement support, practical training with real-time projects, 40+ workshops, 45+ years of excellence, flexible batches, ISO 9001:2015 certified" loading="lazy" width="760" height="753">
+            <div class="about-float af-1"><b>45+</b><span>Years of<br>Excellence</span></div>
             <div class="about-float af-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>ISO 9001 : 2015</b>Certified Institution</span></div>
           </div>
           <div class="about-copy">
@@ -626,9 +629,9 @@
         </div>
 
         <div class="about-stats">
-          <div><b>15+</b><span>Years of excellence</span></div>
+          <div><b>45+</b><span>Years of excellence</span></div>
           <div><b>40+</b><span>Workshops with practical training</span></div>
-          <div><b>2</b><span>Training centres</span></div>
+          <div><b>450+</b><span>Training centres across Tamil Nadu</span></div>
           <div><b>ISO</b><span>9001 : 2015 certified</span></div>
         </div>
       </div>
@@ -637,10 +640,10 @@
     <section class="courses" id="courses">
       <div class="container">
         <div class="m-hero-bar">
-          <div class="mhb-text"><span class="mhb-tag"><i></i>Admissions Open</span><b>Build Your Future with <em>Digital Skills.</em></b><small>12 computer courses + 2 skill courses</small></div>
+          <div class="mhb-text"><span class="mhb-tag"><i></i>Admissions Open</span><b>Build Your Future with <em>Digital Skills.</em></b><small>12 computer courses + 4 skill courses</small></div>
           <a class="mhb-btn" href="#admission">Enquire<span>→</span></a>
         </div>
-        <div class="section-head"><span class="kicker">Our programmes</span><h2>Find the Right Course for You</h2><p>Explore all 12 computer courses listed in the CSC course brochure. Select a course to view its duration and syllabus. Select a course to view its duration and syllabus.</p></div>
+        <div class="section-head"><span class="kicker">Our programmes</span><h2>Find the Right Course for You</h2><p>Explore all 12 computer courses listed in the CSC course brochure. Select a course to view its duration and syllabus.</p></div>
         <div class="m-search" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" id="courseSearch" placeholder="Search courses, e.g. Python, Tally" aria-label="Search courses" autocomplete="off">
@@ -659,8 +662,8 @@
         <div class="skills-block" id="skills">
           <div class="section-head skills-head">
             <span class="kicker">Beyond computers</span>
-            <h2>Communication &amp; <em>Typing Skills</em></h2>
-            <p>Two practical skill courses that boost every career: type faster and more accurately, and speak English with confidence in interviews, at work and in everyday life.</p>
+            <h2>Skill &amp; <em>Vocational Courses</em></h2>
+            <p>Practical skill courses that boost every career: type faster and more accurately, speak English with confidence, and learn Aari embroidery and tailoring to earn from home or start your own boutique.</p>
           </div>
           <div class="course-grid" id="skillsGrid"></div>
         </div>
@@ -725,21 +728,31 @@
           <p>Have questions about course content, duration or admission? Contact CSC directly.</p>
           <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div><div><small>Call the institute</small><b><a href="tel:+919363110033">93631 10033</a></b></div></div>
           <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></div><div><small>WhatsApp enquiries</small><b><a href="https://wa.me/919363110033" target="_blank" rel="noopener">Chat with CSC</a></b></div></div>
-          <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><small>Our centres</small><b>Tisaiyanvilai &amp; Sathankulam</b></div></div>
+          <div class="contact-item"><div class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><small>Our centres</small><b><a href="https://www.google.com/maps/search/?api=1&amp;query=8.334946,77.865311" target="_blank" rel="noopener">Tisaiyanvilai</a> &amp; <a href="https://www.google.com/maps/search/?api=1&amp;query=8.444186,77.912804" target="_blank" rel="noopener">Sathankulam</a></b></div></div>
         </div>
         <div class="contact-panel">
           <div class="branches">
             <span class="branches-title">Our Training Centres</span>
             <div class="branch-grid">
               <article class="branch-card">
-                <div class="branch-head"><span class="branch-pin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h4>Tisaiyanvilai</h4></div>
-                <p>#135, Upstairs, Jumbo Bakery,<br>Near Bus Stand.</p>
-                <a class="branch-call" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>93631 10033</a>
+                <a class="branch-link" href="https://www.google.com/maps/search/?api=1&amp;query=8.334946,77.865311" target="_blank" rel="noopener" aria-label="Open Tisaiyanvilai centre in Google Maps">
+                  <div class="branch-head"><span class="branch-pin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h4>Tisaiyanvilai</h4></div>
+                  <p>#135, Upstairs, Jumbo Bakery,<br>Near Bus Stand.</p>
+                </a>
+                <div class="branch-actions">
+                  <a class="branch-call" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>93631 10033</a>
+                  <a class="branch-call branch-map" href="https://www.google.com/maps/search/?api=1&amp;query=8.334946,77.865311" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+                </div>
               </article>
               <article class="branch-card">
-                <div class="branch-head"><span class="branch-pin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h4>Sathankulam</h4></div>
-                <p>193/2, Upstairs, Andavar Arisi Mandi,<br>Main Road.</p>
-                <a class="branch-call" href="tel:+918778050033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>87780 50033</a>
+                <a class="branch-link" href="https://www.google.com/maps/search/?api=1&amp;query=8.444186,77.912804" target="_blank" rel="noopener" aria-label="Open Sathankulam centre in Google Maps">
+                  <div class="branch-head"><span class="branch-pin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h4>Sathankulam</h4></div>
+                  <p>193/2, Upstairs, Andavar Arisi Mandi,<br>Main Road.</p>
+                </a>
+                <div class="branch-actions">
+                  <a class="branch-call" href="tel:+918778050033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>87780 50033</a>
+                  <a class="branch-call branch-map" href="https://www.google.com/maps/search/?api=1&amp;query=8.444186,77.912804" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+                </div>
               </article>
             </div>
           </div>
@@ -808,7 +821,9 @@
     // Communication & Typing Skills: shown in their own section below the computer courses
     const skillCourses = [
       {code:"TWC",name:"Certificate in Typewriting (English & Tamil)",hours:120,category:"communication",badge:"Exam & Job Ready",idealFor:["School & college students","Job seekers","Office staff","Typing exam aspirants"],description:"Master touch-typing in English and Tamil. Build speed, accuracy and confidence for exams, office work and data entry jobs.",syllabus:["Keyboard Familiarisation & Posture","Home Row & Touch-Typing Technique","Finger Drills & Key Reach","English Typing","Tamil Typing (Unicode)","Speed Building (WPM)","Accuracy & Error Control","Letters, Statements & Tables","Data Entry Practice","Speed Tests & Mock Exams"]},
-      {code:"SEC",name:"Spoken English & Communication Skills",hours:90,category:"communication",badge:"Speak with Confidence",idealFor:["Students","Freshers","Working professionals","Homemakers"],description:"Speak English fluently and confidently through grammar, vocabulary, pronunciation and real-life conversation practice for interviews, work and everyday life.",syllabus:["Grammar Essentials","Vocabulary Building","Pronunciation & Accent","Sentence Formation","Daily Conversation Practice","Listening Skills","Public Speaking","Group Discussion","Interview Skills","Email & Business Communication","Personality Development"]}
+      {code:"SEC",name:"Spoken English & Communication Skills",hours:90,category:"communication",badge:"Speak with Confidence",idealFor:["Students","Freshers","Working professionals","Homemakers"],description:"Speak English fluently and confidently through grammar, vocabulary, pronunciation and real-life conversation practice for interviews, work and everyday life.",syllabus:["Grammar Essentials","Vocabulary Building","Pronunciation & Accent","Sentence Formation","Daily Conversation Practice","Listening Skills","Public Speaking","Group Discussion","Interview Skills","Email & Business Communication","Personality Development"]},
+      {code:"AWC",name:"Certificate in Aari Embroidery Work",hours:90,category:"vocational",badge:"Earn from Home",idealFor:["Homemakers","Women entrepreneurs","School & college students","Boutique & tailoring staff"],description:"Learn the art of Aari hand embroidery with the frame and Aari needle. Create bridal blouses, sarees and designer wear using zardosi, beads, sequins and stone work, and start earning from home or your own boutique.",syllabus:["Aari Tools, Frame & Materials","Fabric Fixing on the Frame","Design Tracing & Transfer","Basic Aari Chain Stitch","Thread & Zari Work","Bead, Sequin & Stone Work","Zardosi & Cut Dana Work","Mirror & Kundan Work","Bridal Blouse Designs","Saree, Kurti & Lehenga Work","Finishing, Costing & Self-Employment"]},
+      {code:"TFD",name:"Certificate in Tailoring & Fashion Designing",hours:120,category:"vocational",badge:"Self-Employment Skill",idealFor:["Homemakers","Women & youth seeking self-employment","Fashion lovers","Aspiring boutique owners"],description:"Learn to measure, draft, cut and stitch garments from the basics to designer wear. Master the sewing machine, blouse and churidar making, alterations and finishing, and start your own tailoring business or boutique.",syllabus:["Sewing Machine Operation & Care","Tools, Fabrics & Hand Stitches","Body Measurements","Pattern Drafting & Cutting","Seams, Darts, Pleats & Finishing","Necklines, Sleeves & Collars","Blouse Making (Plain, Lining & Princess Cut)","Churidar, Salwar & Kurti","Kids' Wear & Frocks","Alterations & Fitting","Fashion Design Basics & Boutique Setup"]}
     ];
     const allCourses = [...courses, ...skillCourses];
 
@@ -899,60 +914,129 @@
       "Group Discussion":"Share ideas, agree and disagree politely, and lead discussions, as in GD rounds.",
       "Interview Skills":"Self-introduction, common interview questions, mock interviews and body language for job success.",
       "Email & Business Communication":"Write clear, professional emails and messages and communicate well at the workplace.",
-      "Personality Development":"Build confidence, positive body language, etiquette and soft skills for personal and career growth."
+      "Personality Development":"Build confidence, positive body language, etiquette and soft skills for personal and career growth.",
+      "Aari Tools, Frame & Materials":"Get to know the Aari needle, wooden frame, threads, zari, beads, sequins and stones, and how to choose quality materials.",
+      "Fabric Fixing on the Frame":"Fix and tighten fabric correctly on the Aari frame so the work stays neat, even and wrinkle-free.",
+      "Design Tracing & Transfer":"Trace and transfer designs onto fabric using butter paper, tracing powder and pencil methods.",
+      "Basic Aari Chain Stitch":"Master the core Aari chain stitch with steady hand movement, then build outline and filling stitches.",
+      "Thread & Zari Work":"Fill motifs with silk thread and gold or silver zari to create rich, shaded embroidery.",
+      "Bead, Sequin & Stone Work":"Attach beads, sequins and stones neatly using the Aari needle for sparkle and texture.",
+      "Zardosi & Cut Dana Work":"Raised metallic zardosi and cut dana work, the classic look of bridal and party wear.",
+      "Mirror & Kundan Work":"Fix mirrors and kundan stones securely with decorative borders around them.",
+      "Bridal Blouse Designs":"Plan and complete heavy bridal blouse designs for the back, sleeves and neckline.",
+      "Saree, Kurti & Lehenga Work":"Apply Aari designs to saree borders, pallus, kurtis and lehengas.",
+      "Finishing, Costing & Self-Employment":"Finish and back the work neatly, price orders correctly and start earning from home or a boutique.",
+      "Sewing Machine Operation & Care":"Thread and run the sewing machine, control speed and stitches, and oil, clean and fix common problems.",
+      "Tools, Fabrics & Hand Stitches":"Tailoring tools, fabric types and grain, and basic hand stitches such as hemming and button stitching.",
+      "Body Measurements":"Take accurate body measurements and record them correctly for a perfect fit.",
+      "Pattern Drafting & Cutting":"Draft paper patterns from measurements, then mark and cut fabric with minimum waste.",
+      "Seams, Darts, Pleats & Finishing":"Sew strong seams, darts, pleats, tucks and gathers, and finish edges neatly.",
+      "Necklines, Sleeves & Collars":"Stitch different neck designs, sleeve styles and collars, with facings and piping.",
+      "Blouse Making (Plain, Lining & Princess Cut)":"Measure, cut and stitch plain, lining and princess-cut blouses with a perfect fit.",
+      "Churidar, Salwar & Kurti":"Draft and stitch churidars, salwars, kurtis and tops, including pockets and side slits.",
+      "Kids' Wear & Frocks":"Stitch children's frocks, skirts, tops and simple baby garments.",
+      "Alterations & Fitting":"Take in, let out, shorten and repair garments, and correct fitting problems.",
+      "Fashion Design Basics & Boutique Setup":"Colours, fabric selection and simple design ideas, plus pricing and running your own tailoring business."
     };
 
-    const artColors = {HDCA:["#26087c","#6a2fc0"],HDFD:["#1e0a6e","#a94e7d"],DCA:["#3a1592","#7b4fd6"],ADCA:["#2b0f7a","#c0587f"],ADAD:["#14093f","#5b2bc4"],DCC:["#1b4fbf","#5b8cf0"],DBDA:["#22106e","#2f7fc2"],DCE:["#120a2e","#4b1b91"],DFPD:["#4b1b91","#a94e7d"],ADDA:["#26087c","#2c9a8c"],ADR:["#1d3c8c","#7b4fd6"],TallyPrime:["#5a1f6e","#d4657e"],TWC:["#0f3d6e","#2c9a8c"],SEC:["#6a1f5e","#e07a4f"]};
-    const Y="#ffe500", W="#fff", P="#26087c";
-    const monitor = `<rect x="80" y="22" width="80" height="56" rx="6" fill="rgba(255,255,255,.12)"/><path d="M112 78v10M128 78v10M102 90h36"/>`;
-    const browser = (x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="rgba(255,255,255,.12)"/><path d="M${x} ${y+12}h${w}"/><circle cx="${x+8}" cy="${y+6}" r="1.6" fill="${W}"/><circle cx="${x+15}" cy="${y+6}" r="1.6" fill="${W}"/><circle cx="${x+22}" cy="${y+6}" r="1.6" fill="${Y}" stroke="${Y}"/>`;
-    const artDraw = {
-      HDCA: `${monitor}<rect x="90" y="31" width="26" height="17" rx="2" fill="${Y}" stroke="none"/><rect x="122" y="31" width="28" height="17" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/><rect x="90" y="53" width="26" height="17" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/><rect x="122" y="53" width="28" height="17" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/>
-        <rect x="170" y="36" width="32" height="42" rx="4" fill="${W}"/><path d="M177 47h18M177 55h18M177 63h12" stroke="${P}"/><path d="M60 40l6 6-6 6M60 68h14" stroke="${Y}"/>`,
-      HDFD: `${browser(46,24,96,70)}<text x="94" y="74" font-size="26" font-weight="800" fill="${Y}" stroke="none" text-anchor="middle" font-family="monospace">&lt;/&gt;</text>
-        <path d="M142 59h16" stroke-dasharray="3 4"/><rect x="158" y="32" width="46" height="16" rx="4" fill="rgba(255,255,255,.15)"/><rect x="158" y="52" width="46" height="16" rx="4" fill="rgba(255,255,255,.15)"/><rect x="158" y="72" width="46" height="16" rx="4" fill="rgba(255,255,255,.15)"/><circle cx="167" cy="40" r="2" fill="${Y}" stroke="none"/><circle cx="167" cy="60" r="2" fill="${Y}" stroke="none"/><circle cx="167" cy="80" r="2" fill="${Y}" stroke="none"/>`,
-      DCA: `${monitor}<path d="M88 40h64M88 51h64M88 62h64M106 30v40M124 30v40M142 30v40" stroke-width="1.6" opacity=".8"/><rect x="107" y="41" width="16" height="9" fill="${Y}" stroke="none"/>
-        <rect x="174" y="40" width="30" height="40" rx="4" fill="${W}"/><rect x="180" y="62" width="5" height="12" fill="${P}" stroke="none"/><rect x="188" y="54" width="5" height="20" fill="#a94e7d" stroke="none"/><rect x="196" y="46" width="5" height="28" fill="${P}" stroke="none"/>`,
-      ADCA: `<rect x="56" y="22" width="128" height="76" rx="9" fill="rgba(0,0,0,.28)"/><path d="M56 36h128"/><circle cx="66" cy="29" r="1.8" fill="${W}"/><circle cx="74" cy="29" r="1.8" fill="${W}"/>
-        <path d="M70 52l9 7-9 7" stroke="${Y}"/><path d="M86 67h14"/><path d="M70 80h40M70 88h26" stroke-width="2.5" opacity=".7"/><text x="152" y="76" font-size="30" font-weight="800" fill="${Y}" stroke="none" text-anchor="middle" font-family="monospace">{ }</text>`,
-      ADAD: (()=>{const a=[[70,34],[70,60],[70,86]],b=[[120,26],[120,48],[120,72],[120,94]],c=[[170,46],[170,76]];let l="";a.forEach(p=>b.forEach(q=>l+=`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`));b.forEach(p=>c.forEach(q=>l+=`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`));
-        return `<path d="${l}" stroke-width="1.3" opacity=".5"/>${[...a,...b].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${W}" stroke="none"/>`).join("")}${c.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${Y}" stroke="none"/>`).join("")}<path d="M200 24v14M193 31h14M40 82v10M35 87h10" stroke="${Y}"/>`})(),
-      DCC: `<g fill="${W}" stroke="none"><circle cx="100" cy="56" r="18"/><circle cx="125" cy="46" r="24"/><circle cx="150" cy="58" r="16"/><rect x="88" y="56" width="72" height="18" rx="9"/></g>
-        <path d="M124 68V50m-7 7l7-7 7 7" stroke="${P}"/><path d="M98 74v14M124 74v14M150 74v14" stroke-dasharray="3 3"/><g fill="${Y}" stroke="none"><rect x="88" y="88" width="20" height="13" rx="3"/><rect x="114" y="88" width="20" height="13" rx="3"/><rect x="140" y="88" width="20" height="13" rx="3"/></g>`,
-      DBDA: `<ellipse cx="86" cy="32" rx="24" ry="8" fill="rgba(255,255,255,.2)"/><path d="M62 32v52c0 4.4 10.7 8 24 8s24-3.6 24-8V32M62 50c0 4.4 10.7 8 24 8s24-3.6 24-8M62 67c0 4.4 10.7 8 24 8s24-3.6 24-8"/>
-        <path d="M132 92h64M132 92V28"/><g stroke="none"><rect x="140" y="64" width="10" height="28" rx="2" fill="${W}"/><rect x="155" y="50" width="10" height="42" rx="2" fill="${Y}"/><rect x="170" y="38" width="10" height="54" rx="2" fill="${W}"/><rect x="185" y="56" width="10" height="36" rx="2" fill="${Y}"/></g>`,
-      DCE: `<text x="48" y="48" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">1010</text><text x="40" y="84" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">0110</text><text x="166" y="40" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">1101</text><text x="172" y="90" font-size="11" fill="rgba(255,255,255,.35)" stroke="none" font-family="monospace">0011</text>
-        <path d="M120 16l34 12v28c0 24-15 38-34 46-19-8-34-22-34-46V28z" fill="rgba(255,255,255,.14)"/><path d="M112 58v-7a8 8 0 0 1 16 0v7" stroke="${Y}"/><rect x="106" y="58" width="28" height="22" rx="4" fill="${Y}" stroke="none"/><circle cx="120" cy="68" r="3" fill="${P}" stroke="none"/>`,
-      DFPD: `${browser(48,22,118,76)}<rect x="56" y="42" width="24" height="48" rx="3" fill="rgba(255,255,255,.3)" stroke="none"/><rect x="86" y="42" width="72" height="20" rx="3" fill="${Y}" stroke="none"/><rect x="86" y="68" width="34" height="22" rx="3" fill="rgba(255,255,255,.3)" stroke="none"/><rect x="124" y="68" width="34" height="22" rx="3" fill="rgba(255,255,255,.3)" stroke="none"/>
-        <circle cx="184" cy="80" r="20" fill="${W}" stroke="none"/><text x="184" y="87" font-size="18" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">Py</text>`,
-      ADDA: `<rect x="50" y="22" width="140" height="76" rx="9" fill="rgba(255,255,255,.12)"/><circle cx="86" cy="60" r="20" fill="${W}" stroke="none"/><path d="M86 60V40a20 20 0 0 1 19 26z" fill="${Y}" stroke="none"/>
-        <path d="M118 88h60" stroke-width="2"/><g stroke="none"><rect x="122" y="66" width="8" height="22" rx="2" fill="${W}"/><rect x="135" y="56" width="8" height="32" rx="2" fill="${Y}"/><rect x="148" y="46" width="8" height="42" rx="2" fill="${W}"/><rect x="161" y="36" width="8" height="52" rx="2" fill="${Y}"/></g>`,
-      ADR: `<path d="M58 94h124M58 94V26"/><path d="M58 86L178 34" stroke-dasharray="4 5" opacity=".6"/><path d="M58 82l26-16 22 8 26-26 30-14" stroke="${Y}"/>${[[58,82],[84,66],[106,74],[132,48],[162,34]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${W}" stroke="none"/>`).join("")}
-        <circle cx="196" cy="78" r="18" fill="${W}" stroke="none"/><text x="196" y="86" font-size="22" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">R</text>`,
-      TallyPrime: `<rect x="62" y="18" width="70" height="86" rx="7" fill="${W}"/><path d="M74 34h46M74 46h46M74 58h30M74 70h46M74 82h22" stroke="${P}" stroke-width="2.5"/><path d="M108 88l5 5 9-10" stroke="#2c9a8c"/>
-        <circle cx="164" cy="62" r="26" fill="${Y}" stroke="none"/><text x="164" y="73" font-size="30" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">₹</text>`,
-      TWC: (()=>{let k="";[[0,10],[6,9],[12,8]].forEach(([ox,n],r)=>{for(let i=0;i<n;i++){const x=46+ox+i*14,y=62+r*13,hl=r===1&&(i===3||i===6);k+=`<rect x="${x}" y="${y}" width="11" height="10" rx="2" fill="${hl?Y:"rgba(255,255,255,.85)"}" stroke="none"/>`;}});
-        return `<rect x="38" y="54" width="156" height="56" rx="8" fill="rgba(0,0,0,.25)"/>${k}<rect x="86" y="101" width="64" height="7" rx="2" fill="rgba(255,255,255,.85)" stroke="none"/>
-        <rect x="56" y="12" width="88" height="36" rx="5" fill="${W}"/><path d="M66 23h48M66 31h64M66 39h36" stroke="${P}" stroke-width="2.5"/><path d="M106 39h3" stroke="${Y}" stroke-width="3"/>
-        <rect x="150" y="17" width="44" height="26" rx="13" fill="${Y}" stroke="none"/><text x="172" y="35" font-size="12" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">WPM</text>
-        <path d="M199 52l5-5M44 30l-5-5M43 42h-7" stroke="${Y}" stroke-width="2.5"/>`})(),
-      SEC: `<g transform="translate(-10 0)"><path d="M44 24h84a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H74l-16 14V72H44a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z" fill="${W}"/><text x="86" y="56" font-size="20" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">Hello!</text>
-        <path d="M206 50h-58a9 9 0 0 0-9 9v22a9 9 0 0 0 9 9h40l14 12V90h4a9 9 0 0 0 9-9V59a9 9 0 0 0-9-9z" fill="${Y}" stroke="none"/><text x="177" y="77" font-size="17" font-weight="900" fill="${P}" stroke="none" text-anchor="middle" font-family="sans-serif">A B C</text>
-        <path d="M152 18a10 10 0 0 1 0 14M160 12a19 19 0 0 1 0 26M168 6a28 28 0 0 1 0 38" stroke="${Y}" stroke-width="2.5"/><rect x="138" y="14" width="8" height="22" rx="4" fill="${W}" stroke="none"/>
-        <path d="M28 98l5-5M40 104h8M210 22l5-5" stroke="${Y}" stroke-width="2.5" opacity=".8"/></g>`
+    const artColors = {HDCA:["#26087c","#6a2fc0"],HDFD:["#1e0a6e","#a94e7d"],DCA:["#3a1592","#7b4fd6"],ADCA:["#2b0f7a","#c0587f"],ADAD:["#14093f","#5b2bc4"],DCC:["#1b4fbf","#5b8cf0"],DBDA:["#22106e","#2f7fc2"],DCE:["#120a2e","#4b1b91"],DFPD:["#4b1b91","#a94e7d"],ADDA:["#26087c","#2c9a8c"],ADR:["#1d3c8c","#7b4fd6"],TallyPrime:["#5a1f6e","#d4657e"],TWC:["#0f3d6e","#2c9a8c"],SEC:["#6a1f5e","#e07a4f"],AWC:["#7a1450","#d4657e"],TFD:["#3a1592","#c0587f"]};
+    // Course banners: neon 3D style (blue/purple panel, gold frame, glowing icons); only the label and icons change per course
+    const bannerDefs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+      <linearGradient id="bnBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f8f"/><stop offset=".55" stop-color="#2a12a6"/><stop offset="1" stop-color="#5b1cbf"/></linearGradient>
+      <linearGradient id="bnGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff38a"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+      <linearGradient id="bnTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63ff"/><stop offset="1" stop-color="#0b2496"/></linearGradient>
+      <linearGradient id="bnMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f93c2"/><stop offset=".4" stop-color="#eef4ff"/><stop offset=".7" stop-color="#a9bce4"/><stop offset="1" stop-color="#55699a"/></linearGradient>
+      <linearGradient id="bnBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41d6ff"/><stop offset="1" stop-color="#2346ff"/></linearGradient>
+      <linearGradient id="bnViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c77bff"/><stop offset="1" stop-color="#5a24e0"/></linearGradient>
+      <linearGradient id="bnGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4fe0"/><stop offset="1" stop-color="#101a7a"/></linearGradient>
+      <linearGradient id="bnFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5cff" stop-opacity="0"/><stop offset="1" stop-color="#3d5cff" stop-opacity=".45"/></linearGradient>
+      <pattern id="bnDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#7f9bff" opacity=".55"/></pattern>
+      <filter id="bnGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="bnGlowBig" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs></svg>`;
+    document.body.insertAdjacentHTML("afterbegin", bannerDefs);
+    const NC="#5fe0ff", GD="#ffc21a"; // neon cyan, gold
+    const neon = (inner,w=2.6) => `<g fill="none" stroke="${NC}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#bnGlow)">${inner}</g>`;
+    // icons drawn in a 100 x 100 box
+    const icons = {
+      db: `<path d="M16 20v60a34 11 0 0 0 68 0V20" fill="url(#bnMetal)" stroke="${NC}" stroke-width="2.5" filter="url(#bnGlow)"/><ellipse cx="50" cy="20" rx="34" ry="11" fill="#dce9ff" stroke="${NC}" stroke-width="2.5"/>${neon(`<path d="M16 40a34 11 0 0 0 68 0M16 60a34 11 0 0 0 68 0"/>`)}`,
+      chart: `${[[8,62,30,"bnBlue"],[30,46,46,"bnViolet"],[52,30,62,"bnBlue"],[74,14,78,"bnViolet"]].map(([x,y,h,g])=>`<rect x="${x}" y="${y+6}" width="17" height="${h}" rx="2" fill="url(#${g})" stroke="${NC}" stroke-width="1.5" filter="url(#bnGlow)"/>`).join("")}
+        <path d="M4 58C30 52 60 30 86 6" fill="none" stroke="${GD}" stroke-width="5" stroke-linecap="round" filter="url(#bnGlow)"/><path d="M76 4l14-2-3 14z" fill="${GD}" filter="url(#bnGlow)"/>`,
+      lens: `<path d="M62 62l26 26" stroke="#2d5bff" stroke-width="11" stroke-linecap="round"/><circle cx="40" cy="40" r="30" fill="#0f2a9e" stroke="${GD}" stroke-width="7" filter="url(#bnGlow)"/>
+        <g fill="${GD}"><rect x="25" y="44" width="7" height="10" rx="1"/><rect x="36" y="36" width="7" height="18" rx="1"/><rect x="47" y="27" width="7" height="27" rx="1"/></g>`,
+      monitor: `<rect x="4" y="8" width="92" height="62" rx="7" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/>
+        <g fill="${NC}" opacity=".9"><rect x="14" y="18" width="32" height="20" rx="2"/><rect x="14" y="42" width="32" height="18" rx="2" fill="${GD}"/></g><g fill="#a7b8ff" opacity=".8"><rect x="52" y="18" width="34" height="20" rx="2"/><rect x="52" y="42" width="34" height="18" rx="2"/></g>
+        ${neon(`<path d="M42 72v12M58 72v12M30 88h40"/>`)}`,
+      laptop: `<rect x="14" y="10" width="72" height="50" rx="5" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/><path d="M2 66h96l-8 12H10z" fill="url(#bnMetal)" stroke="${NC}" stroke-width="2"/>
+        <g stroke="${GD}" stroke-width="4" stroke-linecap="round"><path d="M24 24h34"/><path d="M24 34h48" stroke="${NC}"/><path d="M24 44h26" stroke="#a7b8ff"/></g>`,
+      code: `<rect x="2" y="10" width="96" height="74" rx="8" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/><path d="M2 26h96" stroke="${NC}" stroke-width="2"/><g fill="${GD}"><circle cx="12" cy="18" r="3"/><circle cx="22" cy="18" r="3"/><circle cx="32" cy="18" r="3"/></g>
+        <text x="50" y="66" font-size="30" font-weight="900" fill="${GD}" text-anchor="middle" font-family="Consolas,monospace" filter="url(#bnGlow)">&lt;/&gt;</text>`,
+      cloud: `<path d="M26 76a20 20 0 0 1-2-40 28 28 0 0 1 53-6 22 22 0 0 1 3 46z" fill="url(#bnGlass)" stroke="${NC}" stroke-width="3" filter="url(#bnGlow)"/>${neon(`<path d="M50 66V42M40 52l10-10 10 10"/>`,3.5)}`,
+      server: `${[8,38,68].map(y=>`<rect x="10" y="${y}" width="80" height="24" rx="5" fill="url(#bnMetal)" stroke="${NC}" stroke-width="2.2" filter="url(#bnGlow)"/><circle cx="24" cy="${y+12}" r="4" fill="${GD}"/><path d="M40 ${y+12}h38" stroke="#3a4f9a" stroke-width="3" stroke-linecap="round"/>`).join("")}`,
+      shield: `<path d="M50 4l40 14v30c0 26-17 42-40 50C27 90 10 74 10 48V18z" fill="url(#bnGlass)" stroke="${NC}" stroke-width="3" filter="url(#bnGlow)"/>
+        <path d="M38 48v-8a12 12 0 0 1 24 0v8" fill="none" stroke="${GD}" stroke-width="5"/><rect x="32" y="46" width="36" height="28" rx="5" fill="url(#bnGold)"/><circle cx="50" cy="58" r="4" fill="#7a3a00"/><path d="M50 60v7" stroke="#7a3a00" stroke-width="3"/>`,
+      net: neon(`<path d="M10 20L50 10L90 30L70 80L20 70Z M50 10L50 50L90 30 M50 50L20 70 M50 50L70 80"/>`,1.8)+`${[[10,20],[50,10],[90,30],[70,80],[20,70],[50,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${GD}" filter="url(#bnGlow)"/>`).join("")}`,
+      line: `<rect x="4" y="6" width="92" height="80" rx="8" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.4" filter="url(#bnGlow)"/>${neon(`<path d="M14 74h74M14 74V16" stroke="#a7b8ff"/>`,2)}
+        <path d="M18 64l18-14 16 8 18-24 16-12" fill="none" stroke="${GD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#bnGlow)"/>${[[18,64],[36,50],[52,58],[70,34],[86,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("")}`,
+      bill: `<path d="M14 4h56l18 18v74H14z" fill="#eef4ff" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/><path d="M70 4v18h18" fill="#b9c8ee"/><g stroke="#2a3f9a" stroke-width="4" stroke-linecap="round"><path d="M26 34h34M26 48h48M26 62h40M26 76h24"/></g>
+        <circle cx="80" cy="78" r="18" fill="url(#bnGold)" stroke="#fff3a0" stroke-width="2" filter="url(#bnGlow)"/><text x="80" y="87" font-size="24" font-weight="900" fill="#7a3a00" text-anchor="middle" font-family="Arial,sans-serif">₹</text>`,
+      gear: `<g transform="translate(50 50)" filter="url(#bnGlow)">${[0,45,90,135,180,225,270,315].map(a=>`<rect x="-7" y="-46" width="14" height="16" rx="3" fill="url(#bnGold)" transform="rotate(${a})"/>`).join("")}<circle r="34" fill="url(#bnGold)"/><circle r="14" fill="#0f2a9e"/></g>`,
+      keyboard: `<rect x="0" y="18" width="100" height="64" rx="9" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/>
+        ${[[0,9],[4,8],[8,7]].map(([o,n],r)=>Array.from({length:n},(_,i)=>`<rect x="${8+o+i*10}" y="${27+r*14}" width="8" height="10" rx="2" fill="${r===1&&(i===3||i===5)?GD:"#cfe0ff"}"/>`).join("")).join("")}<rect x="26" y="69" width="48" height="8" rx="2" fill="#cfe0ff"/>`,
+      chat: `<path d="M6 8h58a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H30L16 64V52H6a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/>
+        <text x="34" y="38" font-size="17" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Hello!</text>
+        <path d="M96 40H52a8 8 0 0 0-8 8v22a8 8 0 0 0 8 8h28l12 12V78h4a8 8 0 0 0 8-8V48a8 8 0 0 0-8-8z" fill="url(#bnGold)" filter="url(#bnGlow)"/><text x="76" y="66" font-size="14" font-weight="900" fill="#5a2a00" text-anchor="middle" font-family="Arial,sans-serif">A B C</text>`,
+      mic: `<rect x="34" y="4" width="32" height="52" rx="16" fill="url(#bnMetal)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/>${neon(`<path d="M22 40a28 28 0 0 0 56 0M50 68v18M34 90h32"/>`,3.5)}<path d="M40 22h20M40 32h20" stroke="#5a6f9e" stroke-width="3"/>`,
+      hoop: `<circle cx="50" cy="50" r="44" fill="#eef4ff" stroke="#e7b36a" stroke-width="8" filter="url(#bnGlow)"/>
+        ${[0,60,120,180,240,300].map(a=>`<ellipse cx="50" cy="32" rx="8" ry="15" fill="#d4579a" opacity=".9" transform="rotate(${a} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="8" fill="${GD}"/>
+        ${[0,60,120,180,240,300].map(a=>`<circle cx="50" cy="12" r="3" fill="${GD}" transform="rotate(${a+30} 50 50)"/>`).join("")}`,
+      needle: `<path d="M10 92L88 8" stroke="url(#bnMetal)" stroke-width="5" stroke-linecap="round" filter="url(#bnGlow)"/><path d="M88 8c14 16 0 40-20 50s-30 30-16 42" fill="none" stroke="${GD}" stroke-width="3" filter="url(#bnGlow)"/>${[[60,74],[72,86],[48,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("")}`,
+      scissors: `<g filter="url(#bnGlow)"><circle cx="22" cy="26" r="15" fill="none" stroke="${GD}" stroke-width="7"/><circle cx="22" cy="74" r="15" fill="none" stroke="${GD}" stroke-width="7"/><path d="M34 34l60 38M34 66l60-38" stroke="url(#bnMetal)" stroke-width="8" stroke-linecap="round"/><circle cx="56" cy="50" r="4" fill="${NC}"/></g>`,
+      dress: `<path d="M30 6c6 8 14 12 20 12s14-4 20-12l20 14-10 22-10-6v58H30V36l-10 6-10-22z" fill="url(#bnGlass)" stroke="${NC}" stroke-width="2.6" filter="url(#bnGlow)"/><path d="M40 12c4 10 16 10 20 0" fill="none" stroke="${GD}" stroke-width="3"/><path d="M50 22v70" stroke="${GD}" stroke-width="2.5" stroke-dasharray="4 5"/>`,
+      tape: `<path d="M0 80h100" stroke="url(#bnGold)" stroke-width="12" filter="url(#bnGlow)"/>${Array.from({length:11},(_,i)=>`<path d="M${4+i*9} 74v${i%2?6:9}" stroke="#7a3a00" stroke-width="1.6"/>`).join("")}`
     };
-    // Real course photos (CC0 / public domain, see images/courses/CREDITS.txt); illustration is the fallback
-    const coursePhotos = new Set(["HDCA","HDFD","DCA","ADCA","ADAD","DCC","DBDA","DCE","DFPD","ADDA","ADR","TallyPrime","TWC","SEC"]);
-    const coursePhoto = c => coursePhotos.has(c.code)
-      ? `<img src="images/courses/${c.code}.webp" alt="${c.name}" width="720" height="480" loading="lazy" decoding="async">`
-      : courseArt(c.code);
-    function courseArt(code){
-      const [a,b] = artColors[code] || ["#26087c","#4b1b91"];
-      return `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${code} course illustration">
-        <defs><linearGradient id="g-${code}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
-        <rect width="240" height="120" fill="url(#g-${code})"/><circle cx="214" cy="-6" r="46" fill="rgba(255,255,255,.07)"/><circle cx="14" cy="122" r="40" fill="rgba(255,229,0,.08)"/>
-        <g fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${artDraw[code]||""}</g></svg>`;
+    // label shown on the gold chip, and icons as [name, x, y, size]
+    const bannerSpec = {
+      HDCA:["HDCA",[["monitor",208,34,96],["bill",300,72,74]]],
+      HDFD:["</>",[["code",206,34,92],["db",304,62,72]]],
+      DCA:["DCA",[["laptop",206,40,96],["chart",302,52,82]]],
+      ADCA:["C++",[["code",206,36,92],["gear",306,70,62]]],
+      ADAD:["AI",[["db",206,46,82],["chart",290,34,86],["lens",326,92,52]]],
+      DCC:["CLOUD",[["cloud",204,22,104],["server",306,74,70]]],
+      DBDA:["DATA",[["db",206,44,84],["server",298,26,64],["chart",302,94,62]]],
+      DCE:["CYBER",[["shield",206,34,96],["net",302,54,80]]],
+      DFPD:["Py",[["code",206,34,92],["db",304,62,72]]],
+      ADDA:["ADDA",[["chart",206,40,92],["lens",304,70,74]]],
+      ADR:["R",[["line",206,34,96],["lens",306,74,68]]],
+      TallyPrime:["Tally",[["bill",210,32,92],["chart",300,58,82]]],
+      TWC:["TYPE",[["keyboard",206,52,108],["chart",318,22,58]]],
+      SEC:["ABC",[["chat",206,34,104],["mic",316,64,70]]],
+      AWC:["Aari",[["hoop",210,38,100],["needle",312,44,80]]],
+      TFD:["TAILOR",[["dress",208,30,96],["scissors",306,40,70],["tape",298,100,86]]]
+    };
+    function courseBanner(c){
+      const [label, items] = bannerSpec[c.code] || [c.code, [["monitor",210,34,96]]];
+      const fs = label.length<=2 ? 70 : label.length===3 ? 52 : label.length===4 ? 35 : label.length===5 ? 28 : 23;
+      const t = esc(label);
+      return `<svg class="banner" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(c.name)}">
+        <rect width="400" height="200" fill="url(#bnBg)"/>
+        <g fill="none" stroke="#9d7bff" stroke-width="1" opacity=".45"><path d="M250 22l40 18 46-14 34 30M290 40l12 40 46-6M336 26l12 48"/></g>
+        <g fill="#c7a6ff" opacity=".7"><circle cx="250" cy="22" r="2.5"/><circle cx="290" cy="40" r="2.5"/><circle cx="336" cy="26" r="2.5"/><circle cx="370" cy="56" r="2.5"/><circle cx="302" cy="80" r="2.5"/><circle cx="348" cy="74" r="2.5"/></g>
+        <path d="M0 168Q80 140 170 166T400 150V200H0Z" fill="url(#bnFloor)"/><path d="M0 168Q80 140 170 166T400 150V200H0Z" fill="url(#bnDots)"/>
+        <path d="M22 140C70 196 300 196 384 108" fill="none" stroke="${GD}" stroke-width="3.5" stroke-linecap="round" filter="url(#bnGlowBig)"/>
+        ${neon(`<path d="M50 74H30l-8-8H8M50 96H18M50 118H34l-8 8H8M80 42V26l-6-6M104 42V18M128 42V26l8-8"/>`,2)}
+        <g fill="#bff3ff" filter="url(#bnGlow)"><circle cx="8" cy="66" r="3.5"/><circle cx="18" cy="96" r="3.5"/><circle cx="8" cy="126" r="3.5"/><circle cx="74" cy="20" r="3.5"/><circle cx="104" cy="18" r="3.5"/><circle cx="136" cy="18" r="3.5"/></g>
+        <g fill="url(#bnMetal)">${[62,82,102,122].map(y=>`<rect x="38" y="${y}" width="14" height="9" rx="2"/><rect x="176" y="${y}" width="14" height="9" rx="2"/>`).join("")}${[72,96,120,144].map(x=>`<rect x="${x}" y="168" width="10" height="14" rx="2"/>`).join("")}</g>
+        <rect x="50" y="42" width="128" height="128" rx="16" fill="url(#bnTile)" stroke="${NC}" stroke-width="3" filter="url(#bnGlowBig)"/>
+        <g fill="none" stroke="#7fb0ff" stroke-width="1.2" opacity=".45"><path d="M62 56h22l8 8M166 60h-18l-8 8M64 156h20l6-6M166 154h-22M62 106h10M156 106h10"/></g>
+        <text x="115" y="${108+fs*0.36+4}" font-size="${fs}" font-weight="900" text-anchor="middle" font-family="'Arial Black','Segoe UI',Arial,sans-serif" fill="#a84a00">${t}</text>
+        <text x="114" y="${108+fs*0.36}" font-size="${fs}" font-weight="900" text-anchor="middle" font-family="'Arial Black','Segoe UI',Arial,sans-serif" fill="url(#bnGold)" stroke="#fff6b0" stroke-width="1" filter="url(#bnGlow)">${t}</text>
+        ${items.map(([n,x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s/100})">${icons[n]}</g>`).join("")}
+        <rect x="4" y="4" width="392" height="192" rx="22" fill="none" stroke="${GD}" stroke-width="3.5" filter="url(#bnGlow)"/>
+      </svg>`;
     }
+    const coursePhoto = courseBanner;
+
 
     const grid = document.getElementById("courseGrid");
     const select = document.getElementById("courseSelect");
@@ -972,7 +1056,7 @@
     const topicHit = t => searchWords.length && searchWords.every(w => (t.name+" "+(topicInfo[t.name]||"")).toLowerCase().includes(w));
     const courseCard = (c,i,hits=[]) => `
         <article class="course-card" style="--c1:${(artColors[c.code]||[])[0]||"#26087c"};--c2:${(artColors[c.code]||[])[1]||"#4b1b91"};--i:${i}">
-          <div class="course-img${coursePhotos.has(c.code)?" has-photo":""}">${coursePhoto(c)}</div>
+          <div class="course-img">${coursePhoto(c)}</div>
           <div class="course-top"><span class="course-code">${c.code}</span><span class="duration">${c.hours} hrs</span></div>
           <h3>${c.name}</h3>
           ${hits.length ? `<div class="hit-list"><span>Topics:</span>${hits.slice(0,3).map(t=>`<i>${t.name}</i>`).join("")}${hits.length>3?`<i>+${hits.length-3}</i>`:""}</div>` : `<p>${c.description}</p>`}
@@ -1029,7 +1113,7 @@
     function showCourse(code){
       const c = allCourses.find(x=>x.code===code); if(!c) return;
       const topics = getTopics(c);
-      const catLabel = document.querySelector(`.filter[data-filter="${c.category}"]`)?.textContent || (c.category==="communication" ? "Communication & Typing Skills" : "");
+      const catLabel = document.querySelector(`.filter[data-filter="${c.category}"]`)?.textContent || ({communication:"Communication & Typing Skills",vocational:"Vocational & Self-Employment Skills"}[c.category] || "");
       modalContent.innerHTML = `
         <div class="sy-head">
           <span class="sy-code">${c.code}</span>
