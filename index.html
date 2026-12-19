@@ -139,6 +139,8 @@
     .course-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
     .course-img.has-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 22%,transparent),transparent 55%,color-mix(in srgb,var(--c2) 30%,transparent))}
     .course-card:hover .course-img svg,.course-card:hover .course-img img{transform:scale(1.05)}
+    .course-img{position:relative}
+    .course-img .cp-main{object-fit:cover}
     .course-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
     .course-code{background:#f2eafa;color:var(--purple);font-size:13px;font-weight:950;padding:9px 12px;border-radius:11px}
     .duration{font-size:11px;color:var(--pink);font-weight:850}
@@ -538,6 +540,19 @@
       .lb-fig img{height:56vh;max-height:none}
       .lb-fig figcaption small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     }
+
+    /* ===== Professional navbar: warm white with gold accent ===== */
+    header,header.scrolled{background:#fffaf1!important;backdrop-filter:none!important;border-bottom:0;box-shadow:0 4px 18px rgba(60,35,10,.08)!important}
+    header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#ffd400 20%,#f5b400 50%,#ffd400 80%,transparent);opacity:.85;pointer-events:none}
+    .menu-btn{background:#f6eedf!important;color:var(--purple)!important;border:1px solid #ecdfc6!important}
+    @media(min-width:701px){
+      .navlinks{color:#3a2f4a;gap:10px}
+      .navlinks a:not(.btn){padding:8px 16px;border-radius:999px;background:#f3ead9;font-weight:750;transition:color .2s,background .2s,transform .2s,box-shadow .2s}
+      .navlinks a:not(.btn):hover{background:#e9dcc2;color:var(--purple);transform:translateY(-1px)}
+      .navlinks a:not(.btn).active{background:var(--purple);color:#fff;box-shadow:0 6px 14px rgba(38,8,124,.25)}
+      .navlinks .btn-primary{margin-left:6px;box-shadow:0 6px 16px rgba(230,180,0,.3)}
+    }
+    @media(max-width:1000px) and (min-width:701px){.navlinks{gap:6px}.navlinks a:not(.btn){padding:7px 11px;font-size:12.5px}.brand img{height:54px}}
   </style>
 </head>
 <body>
@@ -1035,7 +1050,10 @@
         <rect x="4" y="4" width="392" height="192" rx="22" fill="none" stroke="${GD}" stroke-width="3.5" filter="url(#bnGlow)"/>
       </svg>`;
     }
-    const coursePhoto = courseBanner;
+    // Course artwork: images/courses/<CODE>.webp (falls back to the drawn banner if a file is missing)
+    const courseImgSrc = c => `images/courses/${c.code}.webp`;
+    const coursePhoto = c => `<img class="cp-main" src="${courseImgSrc(c)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML=courseBanner(allCourses.find(x=>x.code==='${c.code}')||{code:'${c.code}',name:''})">`;
+    const courseThumb = c => `<img src="${courseImgSrc(c)}" alt="" decoding="async">`;
 
 
     const grid = document.getElementById("courseGrid");
@@ -1148,7 +1166,7 @@
       const c=allCourses.find(x=>x.code===code);
       const [a,b]=(c&&artColors[c.code])||["#26087c","#4b1b91"];
       enqModal.querySelector(".eq-head").style.cssText=`--c1:${a};--c2:${b}`;
-      document.getElementById("eqArt").innerHTML=c?coursePhoto(c):"";
+      document.getElementById("eqArt").innerHTML=c?courseThumb(c):"";
       document.getElementById("eqArt").style.display=c?"":"none";
       document.getElementById("eqTitle").textContent=c?c.name:"Enquire about a course";
       document.getElementById("eqSub").textContent=c?`${c.code} · ${c.hours} hours`:"Choose a course below";
@@ -1320,6 +1338,17 @@
       showPage(location.hash.slice(1)||"home");
     }
     (mq.addEventListener?mq.addEventListener("change",applyMode):mq.addListener(applyMode));
+    /* desktop: highlight the nav pill of the section in view */
+    const navIds=[...navLinks.querySelectorAll("a[data-page]")].map(a=>a.dataset.page);
+    function spyNav(){
+      if(mq.matches) return;
+      let cur="home";
+      for(const id of pages){ const el=document.getElementById(id); if(el && el.getBoundingClientRect().top<=innerHeight*0.35) cur=id; }
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=pages[pages.length-1];
+      if(!navIds.includes(cur)) return;
+      navLinks.querySelectorAll("a[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===cur));
+    }
+    addEventListener("scroll",spyNav,{passive:true});
     applyMode();
     document.addEventListener("click",e=>{
       const a=e.target.closest('a[href^="#"]'); if(!a) return;

@@ -1,14 +1,2 @@
-ADAD: Robot Technology | cc0 | stocksnap | https://stocksnap.io/photo/robot-technology-WUBMLJRYEK
-ADCA: Developer Discuss | cc0 | stocksnap | https://stocksnap.io/photo/developer-discuss-OEIJJX36TI
-ADDA: Analytics on MacBook Laptop | cc0 | rawpixel | https://www.rawpixel.com/image/5968621/analytics-macbook-laptop
-ADR: Office Graph | cc0 | stocksnap | https://stocksnap.io/photo/office-graph-IENAONKVKD
-DBDA: Front of server racks at NERSC data center | cc0 | flickr | https://www.flickr.com/photos/29507259@N02/6271688786
-DCA: Working Typing | cc0 | stocksnap | https://stocksnap.io/photo/working-typing-0E0M5W9O3V
-DCC: 20180927-RD-LSC-0988 | pdm | flickr | https://www.flickr.com/photos/41284017@N08/30167988757
-DCE: Lock Rust | cc0 | stocksnap | https://stocksnap.io/photo/lock-rust-4TCYVZOJN2
-DFPD: Woman Developer | cc0 | stocksnap | https://stocksnap.io/photo/woman-developer-HMPNPRBUJ7
-HDCA: Computer Office | cc0 | stocksnap | https://stocksnap.io/photo/computer-office-ZBKBP48KTU
-HDFD: Web development: Code on screen, candles, home plant—a cozy and productive workspace ambiance. | cc0 | wordpress | https://wordpress.org/photos/photo/61365be1f7/
-SEC: Microphone Audio | cc0 | stocksnap | https://stocksnap.io/photo/microphone-audio-W7WDKWMG0I
-TWC: Free close hand typing keyboard | cc0 | rawpixel | https://www.rawpixel.com/image/5921524/photo-image-background-public-domain-hand
-TallyPrime: Doing the Math | cc0 | flickr | https://www.flickr.com/photos/37996646802@N01/4623512730
+All course images are original artwork supplied by CSC (D:/cscinternship source JPEGs), resized to 900px WebP.
+Full stack.jpeg is used for both HDFD and DFPD.
