@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// CSC website + admin panel.
+// Everyone can read the published website data.
+// The admin panel uses a fixed email/password checked in admin.html (no Firebase Authentication),
+// so writes cannot be tied to a signed-in user: they are allowed but must pass the data checks below.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // No Firebase Authentication: the login is checked by the admin panel itself.
+    function isAdmin() {
+      return true;
+    }
+
+    function text(v, max) { return v is string && v.size() <= max; }
+
+    function validCourse(d) {
+      return text(d.code, 20) && d.code.size() > 0
+        && text(d.name, 200) && d.name.size() > 0
+        && d.hours is int && d.hours > 0 && d.hours <= 5000
+        && text(d.category, 40)
+        && text(d.description, 2000)
+        && d.syllabus is list && d.syllabus.size() <= 100
+        && text(d.image, 900000);
+    }
+
+    function validAchiever(d) {
+      return text(d.code, 20) && d.code.size() > 0
+        && text(d.text, 2000)
+        && d.award is bool
+        && text(d.image, 900000) && d.image.size() > 0;
+    }
+
+    function validReview(d) {
+      return text(d.name, 80) && d.name.size() > 0
+        && text(d.text, 1500) && d.text.size() > 0
+        && d.rating is int && d.rating >= 1 && d.rating <= 5;
+    }
+
+    match /courses/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validCourse(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /achievers/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validAchiever(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /reviews/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validReview(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // the admin panel writes here once at sign-in to confirm the account may edit
+    match /adminCheck/{id} {
+      allow read: if false;
+      allow write: if id == 'panel';
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

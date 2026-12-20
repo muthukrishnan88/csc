@@ -572,6 +572,24 @@
       .soc-ic{display:none}
       footer a.soc{margin:6px 0;font-size:12.5px;overflow-wrap:anywhere;line-height:1.35}
     }
+    [hidden]{display:none!important}
+    .ach-info .ach-course{margin:-4px 0 8px;font-size:13px;font-weight:800;color:var(--purple2)}
+
+    /* Student reviews */
+    .reviews{background:linear-gradient(180deg,#fff,var(--soft))}
+    .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;align-items:start;max-width:1080px;margin:0 auto}
+    .rv-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px;box-shadow:0 14px 34px -18px rgba(38,8,124,.28);transition:transform .25s,box-shadow .25s}
+    .rv-card::before{content:"\201C";position:absolute;top:6px;right:20px;font:900 64px/1 Georgia,serif;color:#efe6f8;pointer-events:none}
+    @media(hover:hover){.rv-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(38,8,124,.38)}}
+    .rv-stars{display:flex;gap:3px;font-size:18px;line-height:1;color:#e2dbe9;letter-spacing:0}
+    .rv-stars .on{color:#ffb400;text-shadow:0 1px 0 rgba(160,90,0,.25)}
+    .rv-text{position:relative;margin:14px 0 16px;color:#433b4f;font-size:14.5px;line-height:1.7;white-space:pre-line}
+    .rv-name{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:900;color:var(--purple)}
+    .rv-name::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--yellow))}
+    .rv-card[hidden]{display:none}
+    .rv-card.reveal{animation:rvIn .4s ease both}
+    @keyframes rvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @media(max-width:700px){.rv-grid{grid-template-columns:1fr;gap:14px}.rv-card{padding:20px 18px 16px}.rv-text{font-size:14px}}
   </style>
 </head>
 <body>
@@ -591,7 +609,7 @@
       <nav class="navlinks" id="navLinks">
         <div class="drawer-head"><img src="images/csc-logo.webp" alt="CSC" width="110" height="62"><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
         <span class="drawer-label">Menu</span>
-        <a href="#home" data-page="home"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Home</span></a><a href="#about" data-page="about"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>About</span></a><a href="#courses" data-page="courses"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg></span><span>Courses</span></a><a href="#why" data-page="why"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span>Why CSC</span></a><a href="#achievers" data-page="achievers"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span>Achievers</span></a><a href="#contact" data-page="contact"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Contact</span></a>
+        <a href="#home" data-page="home"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>Home</span></a><a href="#about" data-page="about"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>About</span></a><a href="#courses" data-page="courses"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg></span><span>Courses</span></a><a href="#why" data-page="why"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span>Why CSC</span></a><a href="#achievers" data-page="achievers"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span>Achievers</span></a><a href="#reviews" data-page="reviews" id="navReviews" hidden><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="m12 8 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span><span>Reviews</span></a><a href="#contact" data-page="contact"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Contact</span></a>
         <a class="btn btn-primary" href="#admission" data-page="admission">Apply Now<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="drawer-call" href="tel:+919363110033"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call 93631 10033</a>
       </nav>
@@ -606,7 +624,7 @@
           <h1>Build Your Future with <span>Digital Skills.</span></h1>
           <p>Learn computer applications, full stack development, Artificial Intelligence, Data Science, cloud computing, cybersecurity and accounting through career-focused computer training.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#courses">Explore Courses →</a><a class="btn btn-outline" href="#admission">Enquire for Admission</a></div>
-          <div class="hero-note"><span>✦</span><span><b>16 career-oriented courses</b><br>Find a course that matches your learning goals.</span></div>
+          <div class="hero-note"><span>✦</span><span><b id="cntHero">16 career-oriented courses</b><br>Find a course that matches your learning goals.</span></div>
         </div>
         <div class="hero-art">
           <div class="hero-blocks">
@@ -628,7 +646,7 @@
     </section>
 
     <div class="stats"><div class="container stats-grid">
-      <div class="stat"><strong>16</strong><span>Specialized Courses</span></div>
+      <div class="stat"><strong id="cntStat">16</strong><span>Specialized Courses</span></div>
       <div class="stat"><strong>90–450</strong><span>Course Hours</span></div>
       <div class="stat"><strong>Practical</strong><span>Skill-focused Learning</span></div>
     </div></div>
@@ -674,10 +692,10 @@
     <section class="courses" id="courses">
       <div class="container">
         <div class="m-hero-bar">
-          <div class="mhb-text"><span class="mhb-tag"><i></i>Admissions Open</span><b>Build Your Future with <em>Digital Skills.</em></b><small>12 computer courses + 4 skill courses</small></div>
+          <div class="mhb-text"><span class="mhb-tag"><i></i>Admissions Open</span><b>Build Your Future with <em>Digital Skills.</em></b><small id="cntMobile">12 computer courses + 4 skill courses</small></div>
           <a class="mhb-btn" href="#admission">Enquire<span>→</span></a>
         </div>
-        <div class="section-head"><span class="kicker">Our programmes</span><h2>Find the Right Course for You</h2><p>Explore all 12 computer courses listed in the CSC course brochure. Select a course to view its duration and syllabus.</p></div>
+        <div class="section-head"><span class="kicker">Our programmes</span><h2>Find the Right Course for You</h2><p>Explore all <span id="cntIntro">12</span> computer courses listed in the CSC course brochure. Select a course to view its duration and syllabus.</p></div>
         <div class="m-search" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" id="courseSearch" placeholder="Search courses, e.g. Python, Tally" aria-label="Search courses" autocomplete="off">
@@ -733,6 +751,14 @@
       <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCode"></span><b id="lbTitle"></b><small id="lbText"></small><em id="lbNum"></em></figcaption></figure>
       <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
     </div>
+
+    <section class="reviews" id="reviews" hidden>
+      <div class="container">
+        <div class="section-head"><span class="kicker">Student reviews</span><h2>What Our Students Say</h2><p>Real words from learners who trained with us at CSC.</p></div>
+        <div class="rv-grid" id="rvGrid"></div>
+        <div class="ach-more-wrap" hidden><button class="btn btn-purple ach-toggle" id="rvToggle" type="button" aria-expanded="false"><span>View all reviews</span><b id="rvCount"></b><i aria-hidden="true">↓</i></button></div>
+      </div>
+    </section>
 
     <section id="admission">
       <div class="container admission-wrap">
@@ -837,144 +863,30 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="js/site-data.js"></script>
   <script>
-    const courses = [
-      {code:"HDCA",name:"Honours Diploma in Computer Application",hours:450,category:"applications",description:"Computer fundamentals, office applications, web basics and digital tools.",syllabus:["Windows","MS Office","HTML5","CSS3","MySQL","Digital Marketing","ChatGPT","Electives: Typing, Advanced Excel, C, C++ and Python"]},
-      {code:"HDFD",name:"Honours Diploma in Full Stack Developer",hours:450,category:"development",description:"A broad programme covering programming, frontend, backend and database technologies.",syllabus:["C","C++","Java","Python","HTML5","CSS3","Bootstrap","Advanced JavaScript","React JS","MySQL","MongoDB","Git","Electives: Django and Spring Boot"]},
-      {code:"DCA",name:"Diploma in Computer Application",hours:225,category:"applications",description:"Computer applications, office productivity tools and introductory programming electives.",syllabus:["Windows","MS Office (Word, Excel, PowerPoint)","ChatGPT","TallyPrime","Electives: C, C++ and Python"]},
-      {code:"ADCA",name:"Advanced Diploma in Computer Application",hours:225,category:"applications",description:"Programming foundations with a focus on C, object-oriented concepts, Java and Python.",syllabus:["C Language","OOPS using C++","Java","Python"]},
-      {code:"ADAD",name:"Advanced Diploma in AI & Data Science",hours:150,category:"data",description:"Explore Python data tools, machine learning libraries and AI foundations.",syllabus:["Python","NumPy","Pandas","Matplotlib","MySQL","MongoDB","Scikit-learn","TensorFlow","Keras"]},
-      {code:"DCC",name:"Diploma in Cloud Computing",hours:150,category:"cloud",description:"Introduction to big-data and cloud ecosystem technologies and platforms.",syllabus:["Hadoop","Pig","Oozie","Spark","Hive","HBase","Docker","Kubernetes"]},
-      {code:"DBDA",name:"Diploma in Big Data Analytics",hours:150,category:"data",description:"Data analysis and visualization topics alongside big-data tools.",syllabus:["Python","NumPy","Pandas","Matplotlib","Plotly","Hadoop","Spark","Scikit-learn"]},
-      {code:"DCE",name:"Diploma in Cybersecurity & Ethical Hacking",hours:150,category:"security",description:"Study cybersecurity fundamentals, security workflows and cyber laws and ethics.",syllabus:["Kali Linux","Ubuntu","Python","Cybersecurity Fundamentals","Ethical Hacking Workflow","Web Application Security","Network Security","Defensive Security","Cyber Laws & Ethics"]},
-      {code:"DFPD",name:"Diploma in Full Stack Python Developer",hours:150,category:"development",description:"Full stack web development topics using modern frontend and Python backend tools.",syllabus:["HTML5","CSS3","Bootstrap","Advanced JavaScript","React JS","Python","MySQL","MongoDB","Django","Git"]},
-      {code:"ADDA",name:"Advanced Diploma in Data Analytics",hours:150,category:"data",description:"Analytics programme covering spreadsheets, databases, visualization and Python data tools.",syllabus:["Advanced Excel","MySQL","MongoDB","Matplotlib","Power BI","Python","NumPy","Pandas"]},
-      {code:"ADR",name:"Advanced Diploma in Data Analyst Using R",hours:150,category:"data",description:"Data preparation, visualization, exploratory analysis and modelling using R.",syllabus:["Advanced Excel for Data Analysis","R Programming","Data Handling & Cleaning in R","Visualizations & EDA","Regression & Analytics Modelling using R and Shiny"]},
-      {code:"TallyPrime",name:"Certified Computer Accountant (CCA)",hours:115,category:"accounting",description:"Accounting and business operations topics using TallyPrime and related tools.",syllabus:["Introduction to TallyPrime","Tally Vouchers","Reports","Banking","BRS","Cost Centre","Job Costing","Advanced Accounting & Inventory","Point of Sales","GST","TDS & TCS","Payroll","Project"]}
-    ];
+    /* ---------- Website data ----------
+       Defaults come from js/site-data.js. When the admin panel has published data,
+       js/live-data.js loads it from Firestore and calls window.cscApply(), which re-renders.
+       The last published data is cached so returning visitors see it immediately. */
+    const D = window.CSC_DEFAULTS;
+    const topicInfo = D.topicInfo, artColors = D.artColors;
+    const SKILL_CATS = ["communication","vocational"];
+    const LIVE_KEY = "csc-live-v1";
+    let courses = D.courses, skillCourses = D.skillCourses, allCourses = [...courses, ...skillCourses];
+    let achievers = D.achievers, reviews = [];
+    function setLiveData(data){
+      if(data.courses){
+        const list = data.courses.filter(c => c.visible !== false);
+        courses = list.filter(c => !SKILL_CATS.includes(c.category));
+        skillCourses = list.filter(c => SKILL_CATS.includes(c.category));
+        allCourses = [...courses, ...skillCourses];
+      }
+      if(data.achievers) achievers = data.achievers.filter(a => a.visible !== false);
+      if(data.reviews) reviews = data.reviews.filter(r => r.visible !== false);
+    }
+    try{ const cached = JSON.parse(localStorage.getItem(LIVE_KEY)||"null"); if(cached) setLiveData(cached); }catch(e){}
 
-    // Communication & Typing Skills: shown in their own section below the computer courses
-    const skillCourses = [
-      {code:"TWC",name:"Certificate in Typewriting (English & Tamil)",hours:120,category:"communication",badge:"Exam & Job Ready",idealFor:["School & college students","Job seekers","Office staff","Typing exam aspirants"],description:"Master touch-typing in English and Tamil. Build speed, accuracy and confidence for exams, office work and data entry jobs.",syllabus:["Keyboard Familiarisation & Posture","Home Row & Touch-Typing Technique","Finger Drills & Key Reach","English Typing","Tamil Typing (Unicode)","Speed Building (WPM)","Accuracy & Error Control","Letters, Statements & Tables","Data Entry Practice","Speed Tests & Mock Exams"]},
-      {code:"SEC",name:"Spoken English & Communication Skills",hours:90,category:"communication",badge:"Speak with Confidence",idealFor:["Students","Freshers","Working professionals","Homemakers"],description:"Speak English fluently and confidently through grammar, vocabulary, pronunciation and real-life conversation practice for interviews, work and everyday life.",syllabus:["Grammar Essentials","Vocabulary Building","Pronunciation & Accent","Sentence Formation","Daily Conversation Practice","Listening Skills","Public Speaking","Group Discussion","Interview Skills","Email & Business Communication","Personality Development"]},
-      {code:"AWC",name:"Certificate in Aari Embroidery Work",hours:90,category:"vocational",badge:"Earn from Home",idealFor:["Homemakers","Women entrepreneurs","School & college students","Boutique & tailoring staff"],description:"Learn the art of Aari hand embroidery with the frame and Aari needle. Create bridal blouses, sarees and designer wear using zardosi, beads, sequins and stone work, and start earning from home or your own boutique.",syllabus:["Aari Tools, Frame & Materials","Fabric Fixing on the Frame","Design Tracing & Transfer","Basic Aari Chain Stitch","Thread & Zari Work","Bead, Sequin & Stone Work","Zardosi & Cut Dana Work","Mirror & Kundan Work","Bridal Blouse Designs","Saree, Kurti & Lehenga Work","Finishing, Costing & Self-Employment"]},
-      {code:"TFD",name:"Certificate in Tailoring & Fashion Designing",hours:120,category:"vocational",badge:"Self-Employment Skill",idealFor:["Homemakers","Women & youth seeking self-employment","Fashion lovers","Aspiring boutique owners"],description:"Learn to measure, draft, cut and stitch garments from the basics to designer wear. Master the sewing machine, blouse and churidar making, alterations and finishing, and start your own tailoring business or boutique.",syllabus:["Sewing Machine Operation & Care","Tools, Fabrics & Hand Stitches","Body Measurements","Pattern Drafting & Cutting","Seams, Darts, Pleats & Finishing","Necklines, Sleeves & Collars","Blouse Making (Plain, Lining & Princess Cut)","Churidar, Salwar & Kurti","Kids' Wear & Frocks","Alterations & Fitting","Fashion Design Basics & Boutique Setup"]}
-    ];
-    const allCourses = [...courses, ...skillCourses];
-
-    const topicInfo = {
-      "Windows":"Using the Windows operating system: files and folders, settings, and everyday computer tasks.",
-      "MS Office":"Word for documents, Excel for spreadsheets and PowerPoint for presentations.",
-      "MS Office (Word, Excel, PowerPoint)":"Create documents in Word, work with data and formulas in Excel, and build presentations in PowerPoint.",
-      "HTML5":"Structure web pages with HTML5 elements, links, images, tables and forms.",
-      "CSS3":"Style web pages with colours, layouts, Flexbox, Grid and responsive design.",
-      "MySQL":"Relational databases: creating tables and writing SQL queries to store and retrieve data.",
-      "MongoDB":"NoSQL document database: storing, querying and managing JSON-style data.",
-      "Digital Marketing":"Online marketing basics: social media, SEO, content and digital campaigns.",
-      "ChatGPT":"Using AI assistants effectively, with good prompts for study, work and productivity.",
-      "Typing":"Touch-typing practice to build keyboard speed and accuracy.",
-      "Advanced Excel":"Advanced formulas, lookups, pivot tables, charts and data analysis in Excel.",
-      "C":"Programming fundamentals in C: variables, loops, functions, arrays and pointers.",
-      "C Language":"Programming fundamentals in C: variables, loops, functions, arrays and pointers.",
-      "C++":"Object-oriented programming in C++: classes, objects, inheritance and polymorphism.",
-      "OOPS using C++":"Object-oriented concepts (classes, inheritance, polymorphism, encapsulation) using C++.",
-      "Java":"Core Java programming: OOP concepts, collections, exception handling and applications.",
-      "Python":"Python programming: syntax, data types, functions, modules and problem solving.",
-      "Bootstrap":"Build responsive, mobile-friendly layouts quickly with the Bootstrap framework.",
-      "Advanced JavaScript":"Make pages interactive with the DOM, events, ES6+ features, async code and APIs.",
-      "React JS":"Build modern user interfaces with React components, props, state and hooks.",
-      "Git":"Version control with Git: commits, branches, merging and working with GitHub.",
-      "Django":"Python web framework for building secure, database-driven web applications.",
-      "Spring Boot":"Java framework for building backend applications and REST APIs.",
-      "TallyPrime":"Computerised accounting with TallyPrime: ledgers, vouchers and reports.",
-      "NumPy":"Numerical computing in Python with fast arrays and mathematical operations.",
-      "Pandas":"Load, clean, transform and analyse tabular data with Pandas DataFrames.",
-      "Matplotlib":"Create charts and graphs in Python to visualise data.",
-      "Plotly":"Build interactive charts and dashboards with Plotly.",
-      "Scikit-learn":"Machine learning in Python: regression, classification, clustering and model evaluation.",
-      "TensorFlow":"Build and train deep learning models with TensorFlow.",
-      "Keras":"High-level API for designing neural networks quickly and simply.",
-      "Hadoop":"Distributed storage and processing of big data with HDFS and MapReduce.",
-      "Pig":"Process large datasets on Hadoop using the Pig Latin scripting language.",
-      "Oozie":"Schedule and manage Hadoop job workflows.",
-      "Spark":"Fast, in-memory big data processing and analytics with Apache Spark.",
-      "Hive":"Query big data stored in Hadoop using SQL-like HiveQL.",
-      "HBase":"Column-oriented NoSQL database on Hadoop for large-scale data.",
-      "Docker":"Package and run applications in containers for consistent deployment.",
-      "Kubernetes":"Deploy, scale and manage containerised applications.",
-      "Kali Linux":"Linux distribution with security tools used for penetration testing.",
-      "Ubuntu":"Using Linux: the command line, file system, users and system administration.",
-      "Cybersecurity Fundamentals":"Core security concepts: threats, vulnerabilities, attacks and protection.",
-      "Ethical Hacking Workflow":"Phases of ethical hacking: reconnaissance, scanning, exploitation and reporting.",
-      "Web Application Security":"Common web vulnerabilities (such as SQL injection and XSS) and how to prevent them.",
-      "Network Security":"Protecting networks with firewalls, protocols, monitoring and secure configuration.",
-      "Defensive Security":"Detecting, responding to and preventing attacks to keep systems safe.",
-      "Cyber Laws & Ethics":"IT laws, cybercrime and the ethical responsibilities of security professionals.",
-      "Power BI":"Build interactive dashboards and business reports with Microsoft Power BI.",
-      "Advanced Excel for Data Analysis":"Use Excel formulas, pivot tables and charts to analyse data.",
-      "R Programming":"R language basics: data types, vectors, data frames and functions.",
-      "Data Handling & Cleaning in R":"Import, clean and prepare datasets for analysis in R.",
-      "Visualizations & EDA":"Explore data and find patterns with charts and exploratory data analysis.",
-      "Regression & Analytics Modelling using R and Shiny":"Build regression and predictive models, and interactive Shiny web apps.",
-      "Introduction to TallyPrime":"Getting started with TallyPrime: company creation, ledgers and groups.",
-      "Tally Vouchers":"Record transactions with payment, receipt, sales, purchase and journal vouchers.",
-      "Reports":"Generate balance sheets, profit & loss, day books and other financial reports.",
-      "Banking":"Manage bank transactions, cheques and payments in Tally.",
-      "BRS":"Bank Reconciliation Statement: match company books with bank statements.",
-      "Cost Centre":"Track income and expenses by department, project or cost centre.",
-      "Job Costing":"Track the costs and profitability of individual jobs or projects.",
-      "Advanced Accounting & Inventory":"Stock items, godowns, batches, orders and advanced accounting features.",
-      "Point of Sales":"Retail billing and invoicing with the POS feature in Tally.",
-      "GST":"Goods and Services Tax: GST setup, invoices, returns and compliance in Tally.",
-      "TDS & TCS":"Tax Deducted and Tax Collected at Source: configuration and entries.",
-      "Payroll":"Employee records, salary structures, attendance and payroll processing.",
-      "Project":"A practical project applying everything learned to real business scenarios.",
-      "Keyboard Familiarisation & Posture":"Learn the keyboard layout, correct sitting posture, hand position and healthy typing habits.",
-      "Home Row & Touch-Typing Technique":"Type without looking at the keys, starting from the home row (ASDF JKL;) with the right finger for every key.",
-      "Finger Drills & Key Reach":"Step-by-step drills for the top, bottom and number rows to build finger memory and smooth key reach.",
-      "English Typing":"Type English words, sentences and passages with correct spacing, capitals and punctuation.",
-      "Tamil Typing (Unicode)":"Type in Tamil using a standard Unicode keyboard layout for documents, forms and official work.",
-      "Speed Building (WPM)":"Timed practice sessions to steadily increase your typing speed in words per minute.",
-      "Accuracy & Error Control":"Reduce mistakes, fix errors quickly and keep a high accuracy percentage at speed.",
-      "Letters, Statements & Tables":"Type formal letters, statements and tabular matter in the correct layout and format.",
-      "Data Entry Practice":"Fast, accurate entry of names, numbers and records, as done in real office and data entry jobs.",
-      "Speed Tests & Mock Exams":"Regular timed speed tests and mock exams to track progress and prepare for typing exams.",
-      "Grammar Essentials":"Tenses, articles, prepositions and sentence rules explained simply so you speak and write correctly.",
-      "Vocabulary Building":"Learn useful everyday and professional words, phrases and idioms, and how to use them naturally.",
-      "Pronunciation & Accent":"Speak clearly with correct sounds, word stress and intonation for a neutral, confident accent.",
-      "Sentence Formation":"Build correct sentences quickly in English, moving from thinking in your mother tongue to thinking in English.",
-      "Daily Conversation Practice":"Role-plays for real situations: introductions, shopping, phone calls, travel and small talk.",
-      "Listening Skills":"Understand spoken English from conversations, videos and audio clips, and respond with confidence.",
-      "Public Speaking":"Overcome stage fear and give short talks and presentations with confidence and clarity.",
-      "Group Discussion":"Share ideas, agree and disagree politely, and lead discussions, as in GD rounds.",
-      "Interview Skills":"Self-introduction, common interview questions, mock interviews and body language for job success.",
-      "Email & Business Communication":"Write clear, professional emails and messages and communicate well at the workplace.",
-      "Personality Development":"Build confidence, positive body language, etiquette and soft skills for personal and career growth.",
-      "Aari Tools, Frame & Materials":"Get to know the Aari needle, wooden frame, threads, zari, beads, sequins and stones, and how to choose quality materials.",
-      "Fabric Fixing on the Frame":"Fix and tighten fabric correctly on the Aari frame so the work stays neat, even and wrinkle-free.",
-      "Design Tracing & Transfer":"Trace and transfer designs onto fabric using butter paper, tracing powder and pencil methods.",
-      "Basic Aari Chain Stitch":"Master the core Aari chain stitch with steady hand movement, then build outline and filling stitches.",
-      "Thread & Zari Work":"Fill motifs with silk thread and gold or silver zari to create rich, shaded embroidery.",
-      "Bead, Sequin & Stone Work":"Attach beads, sequins and stones neatly using the Aari needle for sparkle and texture.",
-      "Zardosi & Cut Dana Work":"Raised metallic zardosi and cut dana work, the classic look of bridal and party wear.",
-      "Mirror & Kundan Work":"Fix mirrors and kundan stones securely with decorative borders around them.",
-      "Bridal Blouse Designs":"Plan and complete heavy bridal blouse designs for the back, sleeves and neckline.",
-      "Saree, Kurti & Lehenga Work":"Apply Aari designs to saree borders, pallus, kurtis and lehengas.",
-      "Finishing, Costing & Self-Employment":"Finish and back the work neatly, price orders correctly and start earning from home or a boutique.",
-      "Sewing Machine Operation & Care":"Thread and run the sewing machine, control speed and stitches, and oil, clean and fix common problems.",
-      "Tools, Fabrics & Hand Stitches":"Tailoring tools, fabric types and grain, and basic hand stitches such as hemming and button stitching.",
-      "Body Measurements":"Take accurate body measurements and record them correctly for a perfect fit.",
-      "Pattern Drafting & Cutting":"Draft paper patterns from measurements, then mark and cut fabric with minimum waste.",
-      "Seams, Darts, Pleats & Finishing":"Sew strong seams, darts, pleats, tucks and gathers, and finish edges neatly.",
-      "Necklines, Sleeves & Collars":"Stitch different neck designs, sleeve styles and collars, with facings and piping.",
-      "Blouse Making (Plain, Lining & Princess Cut)":"Measure, cut and stitch plain, lining and princess-cut blouses with a perfect fit.",
-      "Churidar, Salwar & Kurti":"Draft and stitch churidars, salwars, kurtis and tops, including pockets and side slits.",
-      "Kids' Wear & Frocks":"Stitch children's frocks, skirts, tops and simple baby garments.",
-      "Alterations & Fitting":"Take in, let out, shorten and repair garments, and correct fitting problems.",
-      "Fashion Design Basics & Boutique Setup":"Colours, fabric selection and simple design ideas, plus pricing and running your own tailoring business."
-    };
-
-    const artColors = {HDCA:["#26087c","#6a2fc0"],HDFD:["#1e0a6e","#a94e7d"],DCA:["#3a1592","#7b4fd6"],ADCA:["#2b0f7a","#c0587f"],ADAD:["#14093f","#5b2bc4"],DCC:["#1b4fbf","#5b8cf0"],DBDA:["#22106e","#2f7fc2"],DCE:["#120a2e","#4b1b91"],DFPD:["#4b1b91","#a94e7d"],ADDA:["#26087c","#2c9a8c"],ADR:["#1d3c8c","#7b4fd6"],TallyPrime:["#5a1f6e","#d4657e"],TWC:["#0f3d6e","#2c9a8c"],SEC:["#6a1f5e","#e07a4f"],AWC:["#7a1450","#d4657e"],TFD:["#3a1592","#c0587f"]};
     // Course banners: neon 3D style (blue/purple panel, gold frame, glowing icons); only the label and icons change per course
     const bannerDefs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
       <linearGradient id="bnBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f8f"/><stop offset=".55" stop-color="#2a12a6"/><stop offset="1" stop-color="#5b1cbf"/></linearGradient>
@@ -1071,9 +983,11 @@
       </svg>`;
     }
     // Course artwork: images/courses/<CODE>.webp (falls back to the drawn banner if a file is missing)
-    const courseImgSrc = c => `images/courses/${c.code}.webp`;
-    const coursePhoto = c => `<img class="cp-main" src="${courseImgSrc(c)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML=courseBanner(allCourses.find(x=>x.code==='${c.code}')||{code:'${c.code}',name:''})">`;
-    const courseThumb = c => `<img src="${courseImgSrc(c)}" alt="" decoding="async">`;
+    const courseImgSrc = c => c.image || `images/courses/${encodeURIComponent(c.code)}.webp`;
+    const coursePhoto = c => `<img class="cp-main" src="${esc(courseImgSrc(c))}" alt="${esc(c.name)}" loading="lazy" decoding="async" data-code="${esc(c.code)}" onerror="this.onerror=null;const k=this.dataset.code;this.parentNode.innerHTML=courseBanner(allCourses.find(x=>x.code===k)||{code:k,name:''})">`;
+    const courseThumb = c => `<img src="${esc(courseImgSrc(c))}" alt="" decoding="async">`;
+    const courseColors = c => [c.color1 || (artColors[c.code]||[])[0] || "#26087c", c.color2 || (artColors[c.code]||[])[1] || "#4b1b91"];
+    const topicText = (c,name) => (c.topicInfo && c.topicInfo[name]) || topicInfo[name] || "";
 
 
     const grid = document.getElementById("courseGrid");
@@ -1084,21 +998,21 @@
     const searchInput = document.getElementById("courseSearch");
     let currentFilter = "all";
     function getTopics(c){
-      return c.syllabus.flatMap(s => s.startsWith("Electives:")
+      return (c.syllabus||[]).flatMap(s => s.startsWith("Electives:")
         ? s.replace("Electives:","").split(/,| and /).map(x=>x.trim()).filter(Boolean).map(name=>({name,elective:true}))
-        : [{name:s,elective:false}]);
+        : [{name:s,elective:false}]).map(t => ({...t, info: topicText(c,t.name)}));
     }
-    const esc = t => t.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+    const esc = t => String(t ?? "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
     let searchWords = [];
     // a topic matches when every search word is in its name or its description
-    const topicHit = t => searchWords.length && searchWords.every(w => (t.name+" "+(topicInfo[t.name]||"")).toLowerCase().includes(w));
+    const topicHit = t => searchWords.length && searchWords.every(w => (t.name+" "+(t.info||"")).toLowerCase().includes(w));
     const courseCard = (c,i,hits=[]) => `
-        <article class="course-card" style="--c1:${(artColors[c.code]||[])[0]||"#26087c"};--c2:${(artColors[c.code]||[])[1]||"#4b1b91"};--i:${i}">
+        <article class="course-card" style="--c1:${esc(courseColors(c)[0])};--c2:${esc(courseColors(c)[1])};--i:${i}">
           <div class="course-img">${coursePhoto(c)}</div>
-          <div class="course-top"><span class="course-code">${c.code}</span><span class="duration">${c.hours} hrs</span></div>
-          <h3>${c.name}</h3>
-          ${hits.length ? `<div class="hit-list"><span>Topics:</span>${hits.slice(0,3).map(t=>`<i>${t.name}</i>`).join("")}${hits.length>3?`<i>+${hits.length-3}</i>`:""}</div>` : `<p>${c.description}</p>`}
-          <div class="card-actions"><button class="text-btn" type="button" data-details="${c.code}"><span class="hide-sm">View </span>Syllabus<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="mini-btn" type="button" data-enquire="${c.code}">Enquire<span class="hide-sm"> Now</span></button></div>
+          <div class="course-top"><span class="course-code">${esc(c.code)}</span><span class="duration">${esc(c.hours)} hrs</span></div>
+          <h3>${esc(c.name)}</h3>
+          ${hits.length ? `<div class="hit-list"><span>Topics:</span>${hits.slice(0,3).map(t=>`<i>${esc(t.name)}</i>`).join("")}${hits.length>3?`<i>+${hits.length-3}</i>`:""}</div>` : `<p>${esc(c.description)}</p>`}
+          <div class="card-actions"><button class="text-btn" type="button" data-details="${esc(c.code)}"><span class="hide-sm">View </span>Syllabus<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="mini-btn" type="button" data-enquire="${esc(c.code)}">Enquire<span class="hide-sm"> Now</span></button></div>
         </article>`;
     function renderCourses(filter=currentFilter){
       currentFilter = filter;
@@ -1106,23 +1020,36 @@
       searchWords = q.split(/\s+/).filter(Boolean);
       const results = courses.map(c => {
         const topics = getTopics(c);
-        const hay = [c.code,c.name,c.description,...topics.map(t=>t.name+" "+(topicInfo[t.name]||""))].join(" ").toLowerCase();
+        const hay = [c.code,c.name,c.description,...topics.map(t=>t.name+" "+t.info)].join(" ").toLowerCase();
         return {c, ok: searchWords.every(w=>hay.includes(w)), hits: topics.filter(topicHit)};
       }).filter(r => (filter==="all" || r.c.category===filter) && r.ok)
         .sort((a,b) => b.hits.length - a.hits.length);
-      if(!results.length){ grid.innerHTML = `<p class="no-results">No courses or topics match “${esc(q)}”.<br>Try words like Python, Excel, GST or Security.</p>`; return; }
+      if(!results.length){ grid.innerHTML = q ? `<p class="no-results">No courses or topics match “${esc(q)}”.<br>Try words like Python, Excel, GST or Security.</p>` : `<p class="no-results">No courses in this category yet.</p>`; return; }
       const count = q ? `<p class="search-count"><b>${results.length}</b> course${results.length>1?"s":""} found for “${esc(q)}”</p>` : "";
       grid.innerHTML = count + results.map(({c,hits},i) => courseCard(c,i,hits)).join("");
     }
-    allCourses.forEach(c => {
-      const option = document.createElement("option");
-      option.value = c.code; option.textContent = `${c.code} – ${c.name}`;
-      select.appendChild(option);
-    });
-    renderCourses();
-
+    function fillCourseSelects(){
+      [select, document.getElementById("eqCourse")].forEach(sel => {
+        const keep = sel.value;
+        sel.length = 1; // keep the "Select a course" placeholder
+        allCourses.forEach(c => sel.add(new Option(`${c.code} – ${c.name}`, c.code)));
+        sel.value = allCourses.some(c => c.code===keep) ? keep : "";
+      });
+    }
+    // keep the course counts in the page text in step with the data
+    function updateCourseCounts(){
+      const n = allCourses.length, nc = courses.length, ns = skillCourses.length;
+      const set = (id, text) => { const el = document.getElementById(id); if(el) el.textContent = text; };
+      set("cntHero", `${n} career-oriented courses`);
+      set("cntStat", n);
+      set("cntMobile", `${nc} computer course${nc===1?"":"s"}${ns?` + ${ns} skill course${ns===1?"":"s"}`:""}`);
+      set("cntIntro", nc);
+    }
     const skillsGrid = document.getElementById("skillsGrid");
-    skillsGrid.innerHTML = skillCourses.map((c,i) => courseCard(c,i)).join("");
+    function renderSkills(){
+      skillsGrid.innerHTML = skillCourses.map((c,i) => courseCard(c,i)).join("");
+      document.getElementById("skills").hidden = !skillCourses.length;
+    }
     skillsGrid.addEventListener("click", e => {
       const detail = e.target.closest("[data-details]"), enquire = e.target.closest("[data-enquire]");
       if(detail) showCourse(detail.dataset.details);
@@ -1151,19 +1078,19 @@
     function showCourse(code){
       const c = allCourses.find(x=>x.code===code); if(!c) return;
       const topics = getTopics(c);
-      const catLabel = document.querySelector(`.filter[data-filter="${c.category}"]`)?.textContent || ({communication:"Communication & Typing Skills",vocational:"Vocational & Self-Employment Skills"}[c.category] || "");
+      const catLabel = document.querySelector(`.filter[data-filter="${CSS.escape(c.category||"")}"]`)?.textContent || ({communication:"Communication & Typing Skills",vocational:"Vocational & Self-Employment Skills"}[c.category] || "");
       modalContent.innerHTML = `
         <div class="sy-head">
-          <span class="sy-code">${c.code}</span>
-          <h2 id="modalTitle">${c.name}</h2>
-          <p>${c.description}</p>
-          <div class="sy-meta"><span>⏱ ${c.hours} hours</span><span>📘 ${topics.length} topics</span>${catLabel?`<span>${catLabel}</span>`:""}</div>
+          <span class="sy-code">${esc(c.code)}</span>
+          <h2 id="modalTitle">${esc(c.name)}</h2>
+          <p>${esc(c.description)}</p>
+          <div class="sy-meta"><span>⏱ ${esc(c.hours)} hours</span><span>📘 ${topics.length} topics</span>${catLabel?`<span>${esc(catLabel)}</span>`:""}</div>
         </div>
         <div class="sy-body">
           <div class="sy-title"><h4>Course syllabus</h4><small>What you will learn</small></div>
           <ol class="sy-list">${topics.map((t,i)=>`
             <li class="sy-item${topicHit(t)?" hit":""}"><span class="sy-num">${String(i+1).padStart(2,"0")}</span>
-              <div><b>${t.name}${t.elective?'<span class="sy-tag">ELECTIVE</span>':""}</b><p>${topicInfo[t.name]||"Core concepts and hands-on practice in this topic."}</p></div>
+              <div><b>${esc(t.name)}${t.elective?'<span class="sy-tag">ELECTIVE</span>':""}</b><p>${esc(t.info||"Core concepts and hands-on practice in this topic.")}</p></div>
             </li>`).join("")}
           </ol>
         </div>
@@ -1181,10 +1108,9 @@
 
     /* enquiry popup */
     const enqModal=document.getElementById("enqModal"), enqForm=document.getElementById("enqPopupForm"), eqCourse=document.getElementById("eqCourse");
-    allCourses.forEach(c=>eqCourse.add(new Option(`${c.code} – ${c.name}`, c.code)));
     function setEnquiryCourse(code){
       const c=allCourses.find(x=>x.code===code);
-      const [a,b]=(c&&artColors[c.code])||["#26087c","#4b1b91"];
+      const [a,b]=c?courseColors(c):["#26087c","#4b1b91"];
       enqModal.querySelector(".eq-head").style.cssText=`--c1:${a};--c2:${b}`;
       document.getElementById("eqArt").innerHTML=c?courseThumb(c):"";
       document.getElementById("eqArt").style.display=c?"":"none";
@@ -1235,49 +1161,42 @@
     });
 
     /* ---------- Achievers: completed students ---------- */
-    // Course for each photo: change the code to the course the student actually completed
-    const achievers = [
-      {img:"student-01", code:"HDCA", award:true,  text:"Completed the 450-hour Honours Diploma and was honoured with a merit award for consistent performance in office applications, web design and digital tools."},
-      {img:"student-02", code:"ADAD", award:false, text:"Completed the AI & Data Science programme with hands-on work in Python, Pandas, data visualisation and machine-learning libraries."},
-      {img:"student-03", code:"DFPD", award:false, text:"Built complete web applications with HTML, CSS, JavaScript, React and Django to finish the Full Stack Python Developer course."},
-      {img:"student-04", code:"TWC",  award:true,  text:"Our typewriting achievers built strong speed and accuracy in English and Tamil typing and were honoured with a merit award."},
-      {img:"student-05", code:"TallyPrime", award:false, text:"Mastered computerised accounting with TallyPrime, covering vouchers, GST, payroll and reports, and is ready for office and accounts jobs."},
-      {img:"student-06", code:"ADDA", award:false, text:"Learned to turn data into insight with Advanced Excel, SQL, Power BI and Python to complete the Data Analytics programme."},
-      {img:"student-07", code:"SEC",  award:false, text:"Gained the confidence to speak English fluently in everyday conversations, presentations and job interviews."},
-      {img:"student-08", code:"ADCA", award:false, text:"Built strong programming foundations in C, C++, Java and Python in the Advanced Diploma in Computer Application."},
-      {img:"student-09", code:"DCA",  award:true,  text:"Completed the Diploma in Computer Application with MS Office, TallyPrime and AI-tool skills, and earned a merit award."},
-      {img:"student-10", code:"TWC",  award:false, text:"Completed the typewriting course with strong typing speed and accuracy, ready for office and data entry work."},
-      {img:"student-11", code:"SEC",  award:false, text:"Built the confidence to speak English clearly, with grammar, pronunciation and interview practice."},
-      {img:"student-12", code:"HDFD", award:false, text:"Completed the 450-hour Honours Diploma in Full Stack Development, building projects with Java, Python, React, MySQL and MongoDB."},
-      {img:"student-13", code:"DCE",  award:false, text:"Studied cybersecurity fundamentals, network and web application security, and ethical hacking workflows to complete the course."},
-      {img:"student-14", code:"TWC",  award:false, text:"Earned the typewriting certificate after steady speed-building practice and regular mock tests at CSC."},
-      {img:"student-15", code:"DBDA", award:false, text:"Worked with Python, Pandas, Plotly, Hadoop and Spark to analyse and visualise large datasets."}
-    ];
     const ACH_SHOW = 4;
     const achGrid = document.getElementById("achGrid"), achToggle = document.getElementById("achToggle");
+    let achExtra = [];
+    // photos: admin uploads carry image/thumb; the built-in ones use images/students/<img>.webp
+    const achFull = a => a.image || `images/students/${a.img}.webp`;
+    const achThumb = a => a.thumb || a.image || `images/students/thumb/${a.img}.webp`;
     const achSize = i => (i===achievers.length-1 && i%2===0) ? "full" : ([0,3].includes(i%4) ? "big" : "small");
-    const achInfo = a => { const c = allCourses.find(x=>x.code===a.code) || {name:a.code,hours:""}; return {...a, name:c.name, hours:c.hours}; };
-    achGrid.innerHTML = achievers.map((raw,i) => {
-      const a = achInfo(raw), size = achSize(i), hide = i>=ACH_SHOW ? " hidden" : "";
-      const type = `<span class="ach-type${a.award?" award":""}">${a.award?"🏆 Merit Award":"🎓 Certified"}</span>`;
-      const photo = `<button class="ach-photo" type="button" data-open="${i}" aria-label="View photo: ${a.name}">
-            <img src="images/students/thumb/${a.img}.webp" srcset="images/students/thumb/${a.img}.webp 480w, images/students/${a.img}.webp 900w" sizes="(max-width:600px) 50vw, 340px" alt="CSC student receiving ${a.award?"a merit award":"the course certificate"} for ${a.name}" loading="lazy" decoding="async" width="900" height="1200">${type}<span class="ach-zoom" aria-hidden="true">⤢</span>`;
-      const cap = `<span class="ach-cap"><span>${a.code}</span><b>${a.name}</b><small>✓ Course completed</small></span>`;
-      if(size==="small") return `
+    const achInfo = a => { const c = allCourses.find(x=>x.code===a.code) || {name:a.courseName||a.code,hours:""}; return {...a, name:c.name, hours:c.hours}; };
+    function renderAchievers(){
+      document.getElementById("achievers").hidden = !achievers.length;
+      achGrid.innerHTML = achievers.map((raw,i) => {
+        const a = achInfo(raw), size = achSize(i), hide = i>=ACH_SHOW ? " hidden" : "";
+        const student = a.student ? esc(a.student) : "";
+        const type = `<span class="ach-type${a.award?" award":""}">${a.award?"🏆 Merit Award":"🎓 Certified"}</span>`;
+        const photo = `<button class="ach-photo" type="button" data-open="${i}" aria-label="View photo: ${student || esc(a.name)}">
+            <img src="${esc(achThumb(a))}"${a.image ? "" : ` srcset="${esc(achThumb(a))} 480w, ${esc(achFull(a))} 900w" sizes="(max-width:600px) 50vw, 340px"`} alt="${student || "CSC student"} receiving ${a.award?"a merit award":"the course certificate"} for ${esc(a.name)}" loading="lazy" decoding="async" width="900" height="1200">${type}<span class="ach-zoom" aria-hidden="true">⤢</span>`;
+        const cap = `<span class="ach-cap"><span>${esc(a.code)}</span><b>${student || esc(a.name)}</b><small>${student ? esc(a.name) : "✓ Course completed"}</small></span>`;
+        if(size==="small") return `
         <article class="ach-card ach-small" style="--d:${i%4}"${hide}><div class="ach-in">${photo}${cap}</button></div></article>`;
-      return `
+        return `
         <article class="ach-card ach-big${size==="full"?" ach-full":""}" style="--d:${i%4}"${hide}><div class="ach-in">${photo}${cap}</button>
           <div class="ach-info">
-            <span class="ach-code">${a.code}${a.hours?` · ${a.hours} hrs`:""}</span>
-            <h3>${a.name}</h3>
-            <p>${a.text}</p>
-            <div class="ach-foot"><span class="ach-done"><i>✓</i>Course completed</span><button class="text-btn" type="button" data-course="${a.code}">View course<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <span class="ach-code">${esc(a.code)}${a.hours?` · ${esc(a.hours)} hrs`:""}</span>
+            <h3>${student || esc(a.name)}</h3>
+            ${student ? `<p class="ach-course">${esc(a.name)}</p>` : ""}
+            <p>${esc(a.text)}</p>
+            <div class="ach-foot"><span class="ach-done"><i>✓</i>Course completed</span>${allCourses.some(c=>c.code===a.code)?`<button class="text-btn" type="button" data-course="${esc(a.code)}">View course<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>`:""}</div>
           </div></div>
         </article>`;
-    }).join("");
-    const achExtra = [...achGrid.children].slice(ACH_SHOW);
-    document.getElementById("achCount").textContent = achievers.length;
-    if(!achExtra.length) achToggle.parentElement.remove();
+      }).join("");
+      achExtra = [...achGrid.children].slice(ACH_SHOW);
+      document.getElementById("achCount").textContent = achievers.length;
+      achToggle.parentElement.hidden = !achExtra.length;
+      achToggle.setAttribute("aria-expanded","false");
+      achToggle.querySelector("span").textContent = "View all achievers";
+    }
     achToggle.addEventListener("click", () => {
       const open = achToggle.getAttribute("aria-expanded")!=="true";
       achExtra.forEach(el => { el.hidden = !open; el.classList.toggle("reveal", open); });
@@ -1303,15 +1222,15 @@
       const img = document.getElementById("lbImg");
       // show the small (already cached) photo instantly, then swap in the full-size one when ready
       const idx = lbIndex, full = new Image();
-      img.src = `images/students/thumb/${a.img}.webp`; img.alt = `CSC student – ${a.name}`;
+      img.src = achThumb(a); img.alt = `${a.student || "CSC student"} – ${a.name}`;
       full.onload = () => { if(lbIndex===idx) img.src = full.src; };
-      full.src = `images/students/${a.img}.webp`;
+      full.src = achFull(a);
       document.getElementById("lbCode").textContent = `${a.award?"🏆 Merit Award":"🎓 Certified"} · ${a.code}`;
-      document.getElementById("lbTitle").textContent = a.name;
+      document.getElementById("lbTitle").textContent = a.student ? `${a.student} · ${a.name}` : a.name;
       document.getElementById("lbText").textContent = a.text;
       document.getElementById("lbNum").textContent = `${lbIndex+1} / ${achievers.length}`;
-      [1,-1].forEach(d => { const n = achievers[(lbIndex + d + achievers.length) % achievers.length]; new Image().src = `images/students/${n.img}.webp`; });
-      achievers.forEach(n => { new Image().src = `images/students/thumb/${n.img}.webp`; }); // every student photo ready to switch
+      [1,-1].forEach(d => { const n = achievers[(lbIndex + d + achievers.length) % achievers.length]; new Image().src = achFull(n); });
+      achievers.forEach(n => { new Image().src = achThumb(n); }); // every student photo ready to switch
     }
     function openLb(i){ lbShow(i); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus({preventScroll:true}); }
     function closeLb(){ if(lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; }
@@ -1322,6 +1241,44 @@
     document.addEventListener("keydown", e => { if(lb.hidden) return; if(e.key==="Escape") closeLb(); if(e.key==="ArrowLeft") lbShow(lbIndex-1); if(e.key==="ArrowRight") lbShow(lbIndex+1); });
     lb.addEventListener("touchstart", e => { lbX = e.touches[0].clientX; }, {passive:true});
     lb.addEventListener("touchend", e => { if(lbX===null) return; const dx = e.changedTouches[0].clientX - lbX; if(Math.abs(dx)>50) lbShow(lbIndex + (dx<0?1:-1)); lbX = null; });
+
+    /* ---------- Student reviews: stars, name and review ---------- */
+    const RV_SHOW = 6;
+    const rvGrid = document.getElementById("rvGrid"), rvToggle = document.getElementById("rvToggle");
+    const starRow = n => { const r = Math.max(1, Math.min(5, Math.round(+n || 5))); return `<div class="rv-stars" role="img" aria-label="${r} out of 5 stars">${[1,2,3,4,5].map(k=>`<span class="${k<=r?"on":""}" aria-hidden="true">★</span>`).join("")}</div>`; };
+    function renderReviews(){
+      const has = reviews.length > 0;
+      document.getElementById("reviews").hidden = !has;
+      document.getElementById("navReviews").hidden = !has;
+      rvGrid.innerHTML = reviews.map((r,i) => `
+        <article class="rv-card"${i>=RV_SHOW?" hidden":""}>${starRow(r.rating)}<p class="rv-text">${esc(r.text)}</p><div class="rv-name">${esc(r.name)}</div></article>`).join("");
+      const extra = reviews.length - RV_SHOW;
+      rvToggle.parentElement.hidden = extra <= 0;
+      rvToggle.setAttribute("aria-expanded","false");
+      rvToggle.querySelector("span").textContent = "View all reviews";
+      document.getElementById("rvCount").textContent = reviews.length;
+    }
+    rvToggle.addEventListener("click", () => {
+      const open = rvToggle.getAttribute("aria-expanded")!=="true";
+      [...rvGrid.children].slice(RV_SHOW).forEach(el => { el.hidden = !open; el.classList.toggle("reveal", open); });
+      rvToggle.setAttribute("aria-expanded", String(open));
+      rvToggle.querySelector("span").textContent = open ? "Show less" : "View all reviews";
+      if(!open) document.querySelector("#reviews .section-head").scrollIntoView({behavior:"smooth"});
+    });
+
+    /* ---------- render everything; live data from Firestore re-renders ---------- */
+    function renderAll(){
+      fillCourseSelects(); updateCourseCounts();
+      renderCourses(); renderSkills(); renderAchievers(); renderReviews();
+      if(!lb.hidden) closeLb();
+    }
+    renderAll();
+    window.cscApply = data => {
+      setLiveData(data);
+      try{ localStorage.setItem(LIVE_KEY, JSON.stringify(data)); }catch(e){ try{ localStorage.removeItem(LIVE_KEY); }catch(_){} }
+      renderAll();
+      if(typeof showPage==="function" && document.body.classList.contains("m-pages")) showPage(location.hash.slice(1)||"home");
+    };
 
     /* menu (desktop dropdown / mobile drawer) */
     const menuBtn=document.getElementById("menuBtn"), navLinks=document.getElementById("navLinks"), overlay=document.getElementById("navOverlay");
@@ -1386,5 +1343,6 @@
     else splash.remove();
     document.getElementById("year").textContent=new Date().getFullYear();
   </script>
+  <script type="module" src="js/live-data.js"></script>
 </body>
 </html>
